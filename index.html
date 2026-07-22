@@ -151,6 +151,99 @@
             transform: translateY(0);
             opacity: 1;
         }
+
+        /* Decorative corner designs & animations */
+        .decor-element {
+            position: absolute;
+            pointer-events: none; /* Make sure users can click through them */
+            z-index: 0; /* Keeps decorations in the background behind text/carousel */
+            opacity: 0;
+            mix-blend-mode: multiply; /* Removes white background, blending leaves perfectly */
+            animation: fadeInDecor 2.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+        }
+        
+        @keyframes fadeInDecor {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 0.95;
+            }
+        }
+
+        /* Swaying animation for the top left vines */
+        .decor-sway-left {
+            transform-origin: top left;
+            animation: fadeInDecor 2.5s cubic-bezier(0.25, 1, 0.5, 1) forwards, swayLeavesLeft 8s ease-in-out infinite alternate;
+        }
+
+        @keyframes swayLeavesLeft {
+            0% {
+                transform: rotate(0deg) scale(1);
+            }
+            100% {
+                transform: rotate(2.5deg) scale(1.02);
+            }
+        }
+
+        /* Swaying animation for the top right vines (mirrored) */
+        .decor-sway-right {
+            transform-origin: top right;
+            animation: fadeInDecor 2.5s cubic-bezier(0.25, 1, 0.5, 1) forwards, swayLeavesRight 8s ease-in-out infinite alternate;
+        }
+
+        @keyframes swayLeavesRight {
+            0% {
+                transform: scaleX(-1) rotate(0deg) scale(1);
+            }
+            100% {
+                transform: scaleX(-1) rotate(-2.5deg) scale(1.02);
+            }
+        }
+
+        /* Gentle float for other decorative botanical pieces */
+        .decor-float-left {
+            transform-origin: bottom left;
+            animation: fadeInDecor 2.5s cubic-bezier(0.25, 1, 0.5, 1) forwards, floatLeavesLeft 12s ease-in-out infinite alternate;
+        }
+
+        @keyframes floatLeavesLeft {
+            0% {
+                transform: translateY(0) rotate(0deg);
+            }
+            100% {
+                transform: translateY(-8px) rotate(1deg);
+            }
+        }
+
+        /* Gentle float for bottom right (mirrored) */
+        .decor-float-right {
+            transform-origin: bottom right;
+            animation: fadeInDecor 2.5s cubic-bezier(0.25, 1, 0.5, 1) forwards, floatLeavesRight 12s ease-in-out infinite alternate;
+        }
+
+        @keyframes floatLeavesRight {
+            0% {
+                transform: scaleX(-1) translateY(0) rotate(0deg);
+            }
+            100% {
+                transform: scaleX(-1) translateY(-8px) rotate(-1deg);
+            }
+        }
+
+        /* Mobile adjustments: make decorations smaller or hidden so they don't overlap layout */
+        @media (max-width: 1024px) {
+            .decor-element {
+                max-width: 25%;
+                opacity: 0.75 !important;
+            }
+        }
+        @media (max-width: 768px) {
+            .decor-element {
+                max-width: 30%;
+                opacity: 0.65 !important;
+            }
+        }
     </style>
 </head>
 <body class="bg-surface text-on-surface selection:bg-primary selection:text-on-primary antialiased">
@@ -196,6 +289,10 @@
 <main class="pt-20">
     <!-- Hero Section: 3D Overlapping Carousel -->
     <section id="shop" class="relative min-h-[780px] md:min-h-[870px] flex flex-col items-center justify-center overflow-x-clip overflow-y-hidden bg-surface-container-low py-16 md:py-24">
+        <!-- Corner Decorations -->
+        <img src="decorations/left_top_vines.png" class="decor-element decor-sway-left top-0 left-0 w-40 sm:w-56 md:w-72 lg:w-96" alt="Left top vines">
+        <img src="decorations/left_top_vines.png" class="decor-element decor-sway-right top-0 right-0 w-40 sm:w-56 md:w-72 lg:w-96" alt="Top right vines (mirrored)">
+
         <div class="text-center mb-14 md:mb-20 z-10 px-4 -mt-20 md:-mt-36">
             <h1 class="font-display-lg text-display-lg-mobile md:text-display-lg italic">STORAGE &amp; ORGANIZATION</h1>
         </div>
@@ -203,7 +300,7 @@
             <!-- Carousel Items -->
             <div class="relative w-full h-full flex items-center justify-center" id="carousel">
                 <!-- Item 1: table_mat -->
-                <div class="product-item absolute w-52 md:w-80 aspect-[4/5] cursor-pointer prev-2" data-id="table_mat" data-index="0">
+                <div class="product-item absolute w-52 md:w-80 aspect-[4/5] cursor-pointer next-1" data-id="table_mat" data-index="0">
                     <img class="w-full h-full object-cover rounded-lg shadow-2xl grayscale hover:grayscale-0 transition-all duration-700" src="all picture/1.টেবিল ম্যাট/Screenshot 2026-05-26 102641.png" alt="প্রিমিয়াম জুট টেবিল ম্যাট">
                     <div class="absolute -bottom-24 md:-bottom-16 left-0 w-full text-center opacity-0 transition-opacity duration-500 details">
                         <p class="font-headline-sm text-headline-sm">প্রিমিয়াম জুট টেবিল ম্যাট</p>
@@ -211,7 +308,7 @@
                     </div>
                 </div>
                 <!-- Item 2: candle_stand -->
-                <div class="product-item absolute w-52 md:w-80 aspect-[4/5] cursor-pointer prev-1" data-id="candle_stand" data-index="1">
+                <div class="product-item absolute w-52 md:w-80 aspect-[4/5] cursor-pointer next-2" data-id="candle_stand" data-index="1">
                     <img class="w-full h-full object-cover rounded-lg shadow-2xl grayscale hover:grayscale-0 transition-all duration-700" src="all picture/2. ক্রিস্টাল মোমবাতি স্ট্যান্ড/Screenshot 2026-05-26 113036.png" alt="ক্রিস্টাল মোমবাতি স্ট্যান্ড">
                     <div class="absolute -bottom-24 md:-bottom-16 left-0 w-full text-center opacity-0 transition-opacity duration-500 details">
                         <p class="font-headline-sm text-headline-sm">ক্রিস্টাল মোমবাতি স্ট্যান্ড</p>
@@ -219,15 +316,15 @@
                     </div>
                 </div>
                 <!-- Item 3: tissue_box -->
-                <div class="product-item absolute w-52 md:w-80 aspect-[4/5] cursor-pointer active" data-id="tissue_box" data-index="2">
-                    <img class="w-full h-full object-cover rounded-lg shadow-2xl grayscale-0 transition-all duration-700" src="all picture/3. টিস্যু বক্স/Screenshot 2026-05-26 101959.png" alt="লাক্সারি টিস্যু বক্স">
-                    <div class="absolute -bottom-24 md:-bottom-16 left-0 w-full text-center opacity-100 transition-opacity duration-500 details">
+                <div class="product-item absolute w-52 md:w-80 aspect-[4/5] cursor-pointer prev-2" data-id="tissue_box" data-index="2">
+                    <img class="w-full h-full object-cover rounded-lg shadow-2xl grayscale hover:grayscale-0 transition-all duration-700" src="all picture/3. টিস্যু বক্স/Screenshot 2026-05-26 101959.png" alt="লাক্সারি টিস্যু বক্স">
+                    <div class="absolute -bottom-24 md:-bottom-16 left-0 w-full text-center opacity-0 transition-opacity duration-500 details">
                         <p class="font-headline-sm text-headline-sm">লাক্সারি টিস্যু বক্স</p>
                         <p class="font-label-md text-label-md text-on-surface-variant mt-1">৳৭৫০</p>
                     </div>
                 </div>
                 <!-- Item 4: cosmetic_box -->
-                <div class="product-item absolute w-52 md:w-80 aspect-[4/5] cursor-pointer next-1" data-id="cosmetic_box" data-index="3">
+                <div class="product-item absolute w-52 md:w-80 aspect-[4/5] cursor-pointer prev-1" data-id="cosmetic_box" data-index="3">
                     <img class="w-full h-full object-cover rounded-lg shadow-2xl grayscale hover:grayscale-0 transition-all duration-700" src="all picture/4. কসমেটিকস স্টোরেজ বক্স/Screenshot 2026-05-26 103553.png" alt="কসমেটিকস স্টোরেজ বক্স">
                     <div class="absolute -bottom-24 md:-bottom-16 left-0 w-full text-center opacity-0 transition-opacity duration-500 details">
                         <p class="font-headline-sm text-headline-sm">কসমেটিকস স্টোরেজ বক্স</p>
@@ -235,9 +332,9 @@
                     </div>
                 </div>
                 <!-- Item 5: hanging_tub -->
-                <div class="product-item absolute w-52 md:w-80 aspect-[4/5] cursor-pointer next-2" data-id="hanging_tub" data-index="4">
-                    <img class="w-full h-full object-cover rounded-lg shadow-2xl grayscale hover:grayscale-0 transition-all duration-700" src="all picture/5. ওয়াল হ্যাঙ্গিং টব/Screenshot 2026-05-26 103152.png" alt="ওয়াল হ্যাঙ্গিং ফ্লাওয়ার টব">
-                    <div class="absolute -bottom-24 md:-bottom-16 left-0 w-full text-center opacity-0 transition-opacity duration-500 details">
+                <div class="product-item absolute w-52 md:w-80 aspect-[4/5] cursor-pointer active" data-id="hanging_tub" data-index="4">
+                    <img class="w-full h-full object-cover rounded-lg shadow-2xl grayscale-0 transition-all duration-700" src="all picture/5. ওয়াল হ্যাঙ্গিং টব/Screenshot 2026-05-26 103152.png" alt="ওয়াল হ্যাঙ্গিং ফ্লাওয়ার টব">
+                    <div class="absolute -bottom-24 md:-bottom-16 left-0 w-full text-center opacity-100 transition-opacity duration-500 details">
                         <p class="font-headline-sm text-headline-sm">ওয়াল হ্যাঙ্গিং ফ্লাওয়ার টব</p>
                         <p class="font-label-md text-label-md text-on-surface-variant mt-1">৳২৮০</p>
                     </div>
@@ -599,7 +696,7 @@
     // Carousel 3D Overlapping Logic
     const carousel = document.getElementById('carousel');
     const items = Array.from(carousel.querySelectorAll('.product-item'));
-    let currentIndex = 2; // Middle item ('tote') starts as active
+    let currentIndex = 4; // Middle item starts as active
     let autoplayInterval;
 
     function updateCarousel() {
