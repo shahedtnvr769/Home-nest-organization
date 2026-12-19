@@ -132,7 +132,7 @@
 <nav class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-xl border-b border-outline-variant/30 transition-transform duration-300">
     <div class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-4 md:py-6 max-w-container-max mx-auto">
         <a href="../index.html" class="text-headline-md font-headline-md tracking-tighter text-primary">
-            <img alt="Home Nest Organization" class="w-auto object-contain h-16 md:h-20" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCp-FhD0OGms9_QYxFukrPtmWAU2ymIkbZ-QojwxJEkdUazBxam-OpxGwyoH5nw-HzfHuqRnDt7mlznM3HQs9xyGwAbcr9EosqHQ3B4D_3qDVAKVluAVKLk5zpEVuYJKuiE4tGJS4fPzgfxDR8EEI-JwzPSMEvkDgkokHQeAE3KX_2Kr8MdHawUWzAiBvCCkuuGyTAv2HOuIOcK30Zug8kMls4mJtTxQnM8HRb2vKyixPa7aZtBGjKLwOz7dyMrQnbxqiHhDSg5qx4">
+            <div class="hn-3d-logo h-16 w-16 md:h-20 md:w-20" data-logo-base="../logo3d/hn" aria-label="Home Nest Organization"></div>
         </a>
         <div class="hidden md:flex items-center gap-gutter">
             <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors duration-300" href="../index.html#shop">Shop</a>
@@ -140,8 +140,11 @@
             <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors duration-300" href="../index.html#newsletter">Newsletter</a>
         </div>
         <div class="flex items-center gap-6">
-            <a href="../Home nest organization BUY/code.html" class="text-primary hover:scale-110 transition-transform relative" aria-label="View Cart">
-                <span class="material-symbols-outlined text-[28px]" data-icon="shopping_bag">shopping_bag</span>
+            <a href="../Home nest organization BUY/code.html" class="text-primary hover:scale-110 transition-transform relative inline-flex items-center justify-center" aria-label="View Cart">
+                <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M6 7h12l1 13H5L6 7z"/>
+                    <path d="M9 7V5a3 3 0 0 1 6 0v2"/>
+                </svg>
                 <span class="absolute -top-1 -right-1 bg-primary text-on-primary text-[9px] w-5 h-5 rounded-full flex items-center justify-center font-bold scale-90" id="cart-count">0</span>
             </a>
         </div>
@@ -248,7 +251,7 @@
     <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
         <div class="col-span-1 mb-8 md:mb-0">
             <div class="text-headline-sm font-headline-sm text-primary mb-4">
-                <img alt="Home Nest Organization" class="w-auto object-contain h-20" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCp-FhD0OGms9_QYxFukrPtmWAU2ymIkbZ-QojwxJEkdUazBxam-OpxGwyoH5nw-HzfHuqRnDt7mlznM3HQs9xyGwAbcr9EosqHQ3B4D_3qDVAKVluAVKLk5zpEVuYJKuiE4tGJS4fPzgfxDR8EEI-JwzPSMEvkDgkokHQeAE3KX_2Kr8MdHawUWzAiBvCCkuuGyTAv2HOuIOcK30Zug8kMls4mJtTxQnM8HRb2vKyixPa7aZtBGjKLwOz7dyMrQnbxqiHhDSg5qx4">
+                <div class="hn-3d-logo h-24 w-24" data-logo-base="../logo3d/hn" aria-label="Home Nest Organization"></div>
             </div>
             <p class="font-body-md text-body-md text-on-surface-variant pr-8 mt-4">
                 Redefining home organization and curation. A sanctuary of exceptional design objects and neat configurations.
@@ -618,5 +621,7 @@
     // Initialize
     window.onload = loadProduct;
 </script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="../logo3d/logo3d.js"></script>
 </body>
 </html>

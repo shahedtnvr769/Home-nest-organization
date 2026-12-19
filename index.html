@@ -151,111 +151,15 @@
             transform: translateY(0);
             opacity: 1;
         }
-
-        /* Decorative corner designs & animations */
-        .decor-element {
-            position: absolute;
-            pointer-events: none; /* Make sure users can click through them */
-            z-index: 0; /* Keeps decorations in the background behind text/carousel */
-            opacity: 0;
-            mix-blend-mode: multiply; /* Removes white background, blending leaves perfectly */
-            animation: fadeInDecor 2.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
-        }
-        
-        @keyframes fadeInDecor {
-            from {
-                opacity: 0;
-            }
-            to {
-                opacity: 0.95;
-            }
-        }
-
-        /* Swaying animation for the top left vines */
-        .decor-sway-left {
-            transform-origin: top left;
-            animation: fadeInDecor 2.5s cubic-bezier(0.25, 1, 0.5, 1) forwards, swayLeavesLeft 8s ease-in-out infinite alternate;
-        }
-
-        @keyframes swayLeavesLeft {
-            0% {
-                transform: rotate(0deg) scale(1);
-            }
-            100% {
-                transform: rotate(2.5deg) scale(1.02);
-            }
-        }
-
-        /* Swaying animation for the top right vines (mirrored) */
-        .decor-sway-right {
-            transform-origin: top right;
-            animation: fadeInDecor 2.5s cubic-bezier(0.25, 1, 0.5, 1) forwards, swayLeavesRight 8s ease-in-out infinite alternate;
-        }
-
-        @keyframes swayLeavesRight {
-            0% {
-                transform: scaleX(-1) rotate(0deg) scale(1);
-            }
-            100% {
-                transform: scaleX(-1) rotate(-2.5deg) scale(1.02);
-            }
-        }
-
-        /* Gentle float for other decorative botanical pieces */
-        .decor-float-left {
-            transform-origin: bottom left;
-            animation: fadeInDecor 2.5s cubic-bezier(0.25, 1, 0.5, 1) forwards, floatLeavesLeft 12s ease-in-out infinite alternate;
-        }
-
-        @keyframes floatLeavesLeft {
-            0% {
-                transform: translateY(0) rotate(0deg);
-            }
-            100% {
-                transform: translateY(-8px) rotate(1deg);
-            }
-        }
-
-        /* Gentle float for bottom right (mirrored) */
-        .decor-float-right {
-            transform-origin: bottom right;
-            animation: fadeInDecor 2.5s cubic-bezier(0.25, 1, 0.5, 1) forwards, floatLeavesRight 12s ease-in-out infinite alternate;
-        }
-
-        @keyframes floatLeavesRight {
-            0% {
-                transform: scaleX(-1) translateY(0) rotate(0deg);
-            }
-            100% {
-                transform: scaleX(-1) translateY(-8px) rotate(-1deg);
-            }
-        }
-
-        /* Mobile adjustments: make decorations smaller or hidden so they don't overlap layout */
-        @media (max-width: 1024px) {
-            .decor-element {
-                max-width: 25%;
-                opacity: 0.75 !important;
-            }
-        }
-        @media (max-width: 768px) {
-            .decor-element {
-                max-width: 30%;
-                opacity: 0.65 !important;
-            }
-        }
     </style>
 </head>
 <body class="bg-surface text-on-surface selection:bg-primary selection:text-on-primary antialiased">
 
-<!-- Background Fixed Canvas for Scroll-Driven Animation -->
-<canvas id="bg-scroll-canvas" class="fixed inset-0 w-full h-full object-cover pointer-events-none z-0 transition-opacity duration-700 opacity-0"></canvas>
-
 <!-- TopNavBar -->
 <nav class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-xl border-b border-outline-variant/30 transition-transform duration-300">
-    <div class="flex items-center w-full px-margin-mobile md:px-[40px] py-4 md:py-5">
+    <div class="flex items-center w-full px-margin-mobile md:px-[40px] py-2 md:py-2.5">
         <a href="index.html" class="text-headline-md font-headline-md tracking-tighter text-primary flex-shrink-0">
-            <img alt="Home Nest Organization" class="w-auto object-contain h-16 md:h-20" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCp-FhD0OGms9_QYxFukrPtmWAU2ymIkbZ-QojwxJEkdUazBxam-OpxGwyoH5nw-HzfHuqRnDt7mlznM3HQs9xyGwAbcr9EosqHQ3B4D_3qDVAKVluAVKLk5zpEVuYJKuiE4tGJS4fPzgfxDR8EEI-JwzPSMEvkDgkokHQeAE3KX_2Kr8MdHawUWzAiBvCCkuuGyTAv2HOuIOcK30Zug8kMls4mJtTxQnM8HRb2vKyixPa7aZtBGjKLwOz7dyMrQnbxqiHhDSg5qx4">
+            <div class="hn-3d-logo h-12 w-12 md:h-14 md:w-14" data-logo-base="logo3d/hn" aria-label="Home Nest Organization"></div>
         </a>
         <div class="hidden md:flex items-center gap-gutter flex-1 justify-center">
             <a class="font-label-caps text-label-caps text-primary border-b-2 border-primary pb-1 transition-all duration-300" href="#shop">Shop</a>
@@ -263,8 +167,11 @@
             <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors duration-300" href="#newsletter">Newsletter</a>
         </div>
         <div class="flex items-center gap-6 ml-auto flex-shrink-0">
-            <a href="Home nest organization BUY/code.html" class="text-primary hover:scale-110 transition-transform relative" aria-label="View Cart">
-                <span class="material-symbols-outlined text-[28px]" data-icon="shopping_bag">shopping_bag</span>
+            <a href="Home nest organization BUY/code.html" class="text-primary hover:scale-110 transition-transform relative inline-flex items-center justify-center" aria-label="View Cart">
+                <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M6 7h12l1 13H5L6 7z"/>
+                    <path d="M9 7V5a3 3 0 0 1 6 0v2"/>
+                </svg>
                 <span class="absolute -top-1 -right-1 bg-primary text-on-primary text-[9px] w-5 h-5 rounded-full flex items-center justify-center font-bold scale-90" id="cart-count">0</span>
             </a>
             <!-- Hamburger Button (mobile only) -->
@@ -286,194 +193,147 @@
     <a href="Home nest organization BUY/code.html" class="font-label-caps text-label-caps tracking-widest text-secondary hover:text-primary transition-colors uppercase text-sm">View Cart</a>
 </div>
 
-<main class="pt-20">
-    <!-- Hero Section: 3D Overlapping Carousel -->
-    <section id="shop" class="relative min-h-[780px] md:min-h-[870px] flex flex-col items-center justify-center overflow-x-clip overflow-y-hidden bg-surface-container-low py-16 md:py-24">
-        <!-- Corner Decorations -->
-        <img src="decorations/left_top_vines.png" class="decor-element decor-sway-left top-0 left-0 w-40 sm:w-56 md:w-72 lg:w-96" alt="Left top vines">
-        <img src="decorations/left_top_vines.png" class="decor-element decor-sway-right top-0 right-0 w-40 sm:w-56 md:w-72 lg:w-96" alt="Top right vines (mirrored)">
-
-        <div class="text-center mb-14 md:mb-20 z-10 px-4 -mt-20 md:-mt-36">
-            <h1 class="font-display-lg text-display-lg-mobile md:text-display-lg italic">STORAGE &amp; ORGANIZATION</h1>
+<main class="pt-16">
+    <!-- Hero Section: Full-width Interactive 3D Product Studio + Seamless Smoky Left Overlay -->
+    <section id="shop" class="relative w-full md:h-[640px] bg-[#f4f6fa] overflow-hidden border-b border-outline-variant/20 flex flex-col md:block">
+        <!-- Full-Width Live 3D Studio Stage (Right-shifted product + moving background across entire hero) -->
+        <div class="relative w-full h-[420px] sm:h-[460px] md:h-full md:absolute md:inset-0 order-2 md:order-none">
+            <iframe src="studio3d/index.html?hero=1" title="Home Nest 3D Product Studio" class="w-full h-full border-0 block" loading="eager"></iframe>
         </div>
-        <div class="carousel-container relative w-full max-w-4xl h-[360px] md:h-[400px] flex items-center justify-center">
-            <!-- Carousel Items -->
-            <div class="relative w-full h-full flex items-center justify-center" id="carousel">
-                <!-- Item 1: table_mat -->
-                <div class="product-item absolute w-52 md:w-80 aspect-[4/5] cursor-pointer next-1" data-id="table_mat" data-index="0">
-                    <img class="w-full h-full object-cover rounded-lg shadow-2xl grayscale hover:grayscale-0 transition-all duration-700" src="all picture/1.টেবিল ম্যাট/Screenshot 2026-05-26 102641.png" alt="প্রিমিয়াম জুট টেবিল ম্যাট">
-                    <div class="absolute -bottom-24 md:-bottom-16 left-0 w-full text-center opacity-0 transition-opacity duration-500 details">
-                        <p class="font-headline-sm text-headline-sm">প্রিমিয়াম জুট টেবিল ম্যাট</p>
-                        <p class="font-label-md text-label-md text-on-surface-variant mt-1">৳৩৫০</p>
-                    </div>
-                </div>
-                <!-- Item 2: candle_stand -->
-                <div class="product-item absolute w-52 md:w-80 aspect-[4/5] cursor-pointer next-2" data-id="candle_stand" data-index="1">
-                    <img class="w-full h-full object-cover rounded-lg shadow-2xl grayscale hover:grayscale-0 transition-all duration-700" src="all picture/2. ক্রিস্টাল মোমবাতি স্ট্যান্ড/Screenshot 2026-05-26 113036.png" alt="ক্রিস্টাল মোমবাতি স্ট্যান্ড">
-                    <div class="absolute -bottom-24 md:-bottom-16 left-0 w-full text-center opacity-0 transition-opacity duration-500 details">
-                        <p class="font-headline-sm text-headline-sm">ক্রিস্টাল মোমবাতি স্ট্যান্ড</p>
-                        <p class="font-label-md text-label-md text-on-surface-variant mt-1">৳১,২০০</p>
-                    </div>
-                </div>
-                <!-- Item 3: tissue_box -->
-                <div class="product-item absolute w-52 md:w-80 aspect-[4/5] cursor-pointer prev-2" data-id="tissue_box" data-index="2">
-                    <img class="w-full h-full object-cover rounded-lg shadow-2xl grayscale hover:grayscale-0 transition-all duration-700" src="all picture/3. টিস্যু বক্স/Screenshot 2026-05-26 101959.png" alt="লাক্সারি টিস্যু বক্স">
-                    <div class="absolute -bottom-24 md:-bottom-16 left-0 w-full text-center opacity-0 transition-opacity duration-500 details">
-                        <p class="font-headline-sm text-headline-sm">লাক্সারি টিস্যু বক্স</p>
-                        <p class="font-label-md text-label-md text-on-surface-variant mt-1">৳৭৫০</p>
-                    </div>
-                </div>
-                <!-- Item 4: cosmetic_box -->
-                <div class="product-item absolute w-52 md:w-80 aspect-[4/5] cursor-pointer prev-1" data-id="cosmetic_box" data-index="3">
-                    <img class="w-full h-full object-cover rounded-lg shadow-2xl grayscale hover:grayscale-0 transition-all duration-700" src="all picture/4. কসমেটিকস স্টোরেজ বক্স/Screenshot 2026-05-26 103553.png" alt="কসমেটিকস স্টোরেজ বক্স">
-                    <div class="absolute -bottom-24 md:-bottom-16 left-0 w-full text-center opacity-0 transition-opacity duration-500 details">
-                        <p class="font-headline-sm text-headline-sm">কসমেটিকস স্টোরেজ বক্স</p>
-                        <p class="font-label-md text-label-md text-on-surface-variant mt-1">৳১,১৫০</p>
-                    </div>
-                </div>
-                <!-- Item 5: hanging_tub -->
-                <div class="product-item absolute w-52 md:w-80 aspect-[4/5] cursor-pointer active" data-id="hanging_tub" data-index="4">
-                    <img class="w-full h-full object-cover rounded-lg shadow-2xl grayscale-0 transition-all duration-700" src="all picture/5. ওয়াল হ্যাঙ্গিং টব/Screenshot 2026-05-26 103152.png" alt="ওয়াল হ্যাঙ্গিং ফ্লাওয়ার টব">
-                    <div class="absolute -bottom-24 md:-bottom-16 left-0 w-full text-center opacity-100 transition-opacity duration-500 details">
-                        <p class="font-headline-sm text-headline-sm">ওয়াল হ্যাঙ্গিং ফ্লাওয়ার টব</p>
-                        <p class="font-label-md text-label-md text-on-surface-variant mt-1">৳২৮০</p>
-                    </div>
+
+        <!-- Seamless Translucent Smoky Dark Veil (No hard seam; lets moving background subtly show through) -->
+        <div aria-hidden="true" class="pointer-events-none hidden md:block absolute inset-y-0 left-0 w-[72%] z-[5]" style="background: linear-gradient(90deg, rgba(12,12,15,0.80) 0%, rgba(12,12,15,0.62) 34%, rgba(12,12,15,0.28) 62%, rgba(12,12,15,0) 100%);"></div>
+
+        <!-- Left Half: Larger Champagne-Gold Home Nest text + White Bengali intro + 5 product list -->
+        <div class="relative md:absolute md:inset-y-0 md:left-0 z-10 w-full md:w-[48%] flex flex-col justify-center px-6 sm:px-10 md:pl-14 md:pr-6 pt-8 pb-8 md:py-10 bg-gradient-to-b from-[#0e0e11]/95 via-[#0e0e11]/85 to-[#0e0e11]/70 md:bg-none pointer-events-none order-1 md:order-none">
+            <div class="max-w-xl space-y-4">
+                <h1 class="font-display-lg italic font-bold text-4xl sm:text-5xl md:text-6xl tracking-tight leading-none text-transparent bg-clip-text bg-gradient-to-r from-[#fff8ea] via-[#f0d08a] to-[#d6a94e] drop-shadow-[0_2px_14px_rgba(240,208,138,0.28)]">
+                    Home Nest
+                </h1>
+                <p class="font-body-md text-xs sm:text-sm leading-relaxed text-white/90 drop-shadow-sm">
+                    আপনার ঘরকে করে তুলুন আরও পরিপাটি, উষ্ণ এবং নান্দনিক। হোম নেস্ট অর্গানাইজেশন নিয়ে এসেছে আধুনিক জীবনযাপনের সাথে মানানসই প্রিমিয়াম মানের হোম ডেকোর ও স্টোরেজ সলিউশন। প্রতিটি পণ্য নিখুঁত কারুকার্য ও টেকসই উপাদানে তৈরি, যা আপনার ডাইনিং, লিভিং রুম কিংবা ড্রেসিং টেবিলকে দেবে এক অনন্য শৈল্পিক রূপ। অগোছালো ঘরকে সুন্দরভাবে গুছিয়ে রাখতে আমাদের প্রতিটি কালেকশন হতে পারে আপনার বিশ্বস্ত সঙ্গী।
+                </p>
+                <div class="pt-1 pointer-events-auto">
+                    <p class="font-label-caps text-[10px] tracking-[0.18em] text-[#e8c987]/85 uppercase mb-2">আমাদের কালেকশন সমূহ</p>
+                    <ol class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 gap-1.5 text-xs sm:text-sm font-medium text-white/95">
+                        <li><a href="#block-table_mat" class="hover:text-[#e8c987] transition-colors inline-flex items-center gap-1.5"><span>১.</span> প্রিমিয়াম জুট টেবিল ম্যাট</a></li>
+                        <li><a href="#block-candle_stand" class="hover:text-[#e8c987] transition-colors inline-flex items-center gap-1.5"><span>২.</span> ক্রিস্টাল মোমবাতি স্ট্যান্ড</a></li>
+                        <li><a href="#block-tissue_box" class="hover:text-[#e8c987] transition-colors inline-flex items-center gap-1.5"><span>৩.</span> লাক্সারি টিস্যু বক্স</a></li>
+                        <li><a href="#block-cosmetic_box" class="hover:text-[#e8c987] transition-colors inline-flex items-center gap-1.5"><span>৪.</span> কসমেটিকস স্টোরেজ বক্স</a></li>
+                        <li><a href="#block-hanging_tub" class="hover:text-[#e8c987] transition-colors inline-flex items-center gap-1.5"><span>৫.</span> ওয়াল হ্যাঙ্গিং ফ্লাওয়ার টব</a></li>
+                    </ol>
                 </div>
             </div>
         </div>
-
     </section>
 
     <!-- Product Showcase Section -->
-    <section id="showcase" class="max-w-container-max mx-auto py-10 md:py-16 space-y-16 md:space-y-20 px-margin-mobile md:px-margin-desktop">
-        <!-- Block 1: Table Mat -->
-        <div class="relative group" id="block-table_mat">
-            <div class="absolute inset-0 z-0 pointer-events-none flex items-center justify-center overflow-hidden">
-                <img class="aura-blur w-full h-full object-cover" src="all picture/1.টেবিল ম্যাট/Screenshot 2026-05-26 102641.png" alt="Aura background">
-            </div>
-            <div class="relative z-10 flex flex-col md:flex-row items-center gap-gutter">
-                <a href="Home nest organization product/product.html?id=table_mat" class="w-full md:w-1/2 aspect-[4/5] bg-surface-variant overflow-hidden shadow-2xl block cursor-pointer">
-                    <img class="showcase-img w-full h-full object-cover scale-100 group-hover:scale-105 transition-transform duration-[1500ms]" data-id="table_mat" src="all picture/1.টেবিল ম্যাট/Screenshot 2026-05-26 102641.png" alt="Premium Jute Table Mat">
-                </a>
-                <div class="w-full md:w-1/2 space-y-6 md:-ml-8 md:pl-16 bg-surface/40 backdrop-blur-md p-8 md:p-14 border border-white/20 shadow-xl self-center">
-                    <div class="space-y-4">
-                        <span class="font-label-caps text-label-caps tracking-widest text-secondary">DINING ACCESSORIES</span>
-                        <h2 class="font-display-lg text-headline-md md:text-[38px] italic leading-tight hover:opacity-80"><a href="Home nest organization product/product.html?id=table_mat">প্রিমিয়াম জুট টেবিল ম্যাট</a></h2>
-                        <p class="font-body-md text-body-md text-on-surface-variant">অর্গানিক জুট এবং উচ্চ মানের সুতা দিয়ে তৈরি এই আকর্ষণীয় টেবিল ম্যাট আপনার ডাইনিং স্পেসে নিয়ে আসবে প্রাকৃতিক সৌন্দর্য ও নান্দনিক কারুশিল্পের ছোঁয়া।</p>
+    <section id="showcase" class="max-w-5xl mx-auto py-10 md:py-16 px-margin-mobile md:px-margin-desktop">
+        <div class="flex flex-col gap-6 md:gap-8">
+            <!-- Card 1: Table Mat -->
+            <article class="w-full bg-surface/85 backdrop-blur-md border border-outline-variant/40 rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300 flex flex-col md:flex-row" id="block-table_mat">
+                <div class="relative w-full md:w-1/2 aspect-[4/3] md:aspect-auto md:min-h-[300px] bg-[#f4f6fa] overflow-hidden flex-shrink-0">
+                    <iframe class="w-full h-full border-0 block" src="studio3d/index.html?product=placemat&amp;solo=1" title="প্রিমিয়াম জুট টেবিল ম্যাট 3D" loading="lazy"></iframe>
+                </div>
+                <div class="w-full md:w-1/2 p-6 md:p-8 flex flex-col justify-between gap-4">
+                    <div>
+                        <span class="font-label-caps text-[10px] tracking-widest text-secondary uppercase">DINING ACCESSORIES</span>
+                        <h2 class="font-display-lg text-2xl italic leading-snug text-primary hover:opacity-80 mt-1.5"><a href="Home nest organization product/product.html?id=table_mat">প্রিমিয়াম জুট টেবিল ম্যাট</a></h2>
+                        <p class="font-body-md text-sm text-on-surface-variant mt-2.5 leading-relaxed">অর্গানিক জুট এবং উচ্চ মানের সুতা দিয়ে তৈরি আকর্ষণীয় টেবিল ম্যাট যা ডাইনিং স্পেসে আনবে প্রাকৃতিক সৌন্দর্য।</p>
                     </div>
-                    <div class="flex flex-col items-start gap-4">
-                        <span class="font-headline-sm text-headline-sm">৳৩৫০</span>
-                        <div class="flex flex-wrap gap-4 w-full">
-                            <button onclick="buyNow('table_mat')" class="flex-1 md:flex-none px-6 py-4 bg-primary text-on-primary rounded-full font-label-caps text-label-caps hover:bg-secondary transition-all duration-300 active:scale-95 text-center">Buy Now</button>
-                            <button onclick="addToCart('table_mat')" class="flex-1 md:flex-none px-6 py-4 border border-primary text-primary rounded-full font-label-caps text-label-caps hover:bg-primary hover:text-on-primary transition-all duration-300 active:scale-95 text-center">Add to Cart</button>
+                    <div class="space-y-3 pt-3 border-t border-outline-variant/20">
+                        <div class="font-headline-sm text-xl font-semibold text-primary">৳৩৫০</div>
+                        <div class="flex gap-3">
+                            <button onclick="buyNow('table_mat')" class="flex-1 px-5 py-2.5 bg-primary text-on-primary rounded-full font-label-caps text-[11px] tracking-wider hover:bg-secondary transition-all duration-300 active:scale-95 text-center">Buy Now</button>
+                            <button onclick="addToCart('table_mat')" class="flex-1 px-5 py-2.5 border border-primary text-primary rounded-full font-label-caps text-[11px] tracking-wider hover:bg-primary hover:text-on-primary transition-all duration-300 active:scale-95 text-center">Add to Cart</button>
                         </div>
                     </div>
                 </div>
-            </div>
-        </div>
+            </article>
 
-        <!-- Block 2: Candle Stand (Reversed) -->
-        <div class="relative group" id="block-candle_stand">
-            <div class="absolute inset-0 z-0 pointer-events-none flex items-center justify-center overflow-hidden">
-                <img class="aura-blur w-full h-full object-cover" src="all picture/2. ক্রিস্টাল মোমবাতি স্ট্যান্ড/Screenshot 2026-05-26 113036.png" alt="Aura background">
-            </div>
-            <div class="relative z-10 flex flex-col md:flex-row-reverse items-center gap-gutter">
-                <a href="Home nest organization product/product.html?id=candle_stand" class="w-full md:w-1/2 aspect-[4/5] bg-surface-variant overflow-hidden shadow-2xl block cursor-pointer">
-                    <img class="showcase-img w-full h-full object-cover scale-100 group-hover:scale-105 transition-transform duration-[1500ms]" data-id="candle_stand" src="all picture/2. ক্রিস্টাল মোমবাতি স্ট্যান্ড/Screenshot 2026-05-26 113036.png" alt="Crystal Candle Stand">
-                </a>
-                <div class="w-full md:w-1/2 space-y-6 md:-mr-8 md:pr-16 bg-surface/40 backdrop-blur-md p-8 md:p-14 border border-white/20 shadow-xl self-center">
-                    <div class="space-y-4">
-                        <span class="font-label-caps text-label-caps tracking-widest text-secondary">HOME DECOR</span>
-                        <h2 class="font-display-lg text-headline-md md:text-[38px] italic leading-tight hover:opacity-80"><a href="Home nest organization product/product.html?id=candle_stand">ক্রিস্টাল মোমবাতি স্ট্যান্ড</a></h2>
-                        <p class="font-body-md text-body-md text-on-surface-variant">আলোর চমৎকার প্রতিফলন তৈরি করতে বিশেষভাবে ডিজাইন করা এই ক্রিস্টাল মোমবাতি স্ট্যান্ডগুলো আপনার লিভিং রুমে এনে দেবে একটি উষ্ণ এবং অভিজাত লাক্সারি আবহ।</p>
+            <!-- Card 2: Candle Stand -->
+            <article class="w-full bg-surface/85 backdrop-blur-md border border-outline-variant/40 rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300 flex flex-col md:flex-row" id="block-candle_stand">
+                <div class="relative w-full md:w-1/2 aspect-[4/3] md:aspect-auto md:min-h-[300px] bg-[#f4f6fa] overflow-hidden flex-shrink-0">
+                    <iframe class="w-full h-full border-0 block" src="studio3d/index.html?product=candle-holder&amp;solo=1" title="ক্রিস্টাল মোমবাতি স্ট্যান্ড 3D" loading="lazy"></iframe>
+                </div>
+                <div class="w-full md:w-1/2 p-6 md:p-8 flex flex-col justify-between gap-4">
+                    <div>
+                        <span class="font-label-caps text-[10px] tracking-widest text-secondary uppercase">HOME DECOR</span>
+                        <h2 class="font-display-lg text-2xl italic leading-snug text-primary hover:opacity-80 mt-1.5"><a href="Home nest organization product/product.html?id=candle_stand">ক্রিস্টাল মোমবাতি স্ট্যান্ড</a></h2>
+                        <p class="font-body-md text-sm text-on-surface-variant mt-2.5 leading-relaxed">আলোর চমৎকার প্রতিফলন তৈরি করতে ডিজাইন করা ক্রিস্টাল মোমবাতি স্ট্যান্ড যা লিভিং রুমে আনবে অভিজাত আবহ।</p>
                     </div>
-                    <div class="flex flex-col items-start gap-4">
-                        <span class="font-headline-sm text-headline-sm">৳১,২০০</span>
-                        <div class="flex flex-wrap gap-4 w-full">
-                            <button onclick="buyNow('candle_stand')" class="flex-1 md:flex-none px-6 py-4 bg-primary text-on-primary rounded-full font-label-caps text-label-caps hover:bg-secondary transition-all duration-300 active:scale-95 text-center">Buy Now</button>
-                            <button onclick="addToCart('candle_stand')" class="flex-1 md:flex-none px-6 py-4 border border-primary text-primary rounded-full font-label-caps text-label-caps hover:bg-primary hover:text-on-primary transition-all duration-300 active:scale-95 text-center">Add to Cart</button>
+                    <div class="space-y-3 pt-3 border-t border-outline-variant/20">
+                        <div class="font-headline-sm text-xl font-semibold text-primary">৳১,২০০</div>
+                        <div class="flex gap-3">
+                            <button onclick="buyNow('candle_stand')" class="flex-1 px-5 py-2.5 bg-primary text-on-primary rounded-full font-label-caps text-[11px] tracking-wider hover:bg-secondary transition-all duration-300 active:scale-95 text-center">Buy Now</button>
+                            <button onclick="addToCart('candle_stand')" class="flex-1 px-5 py-2.5 border border-primary text-primary rounded-full font-label-caps text-[11px] tracking-wider hover:bg-primary hover:text-on-primary transition-all duration-300 active:scale-95 text-center">Add to Cart</button>
                         </div>
                     </div>
                 </div>
-            </div>
-        </div>
+            </article>
 
-        <!-- Block 3: Tissue Box -->
-        <div class="relative group" id="block-tissue_box">
-            <div class="absolute inset-0 z-0 pointer-events-none flex items-center justify-center overflow-hidden">
-                <img class="aura-blur w-full h-full object-cover" src="all picture/3. টিস্যু বক্স/Screenshot 2026-05-26 101959.png" alt="Aura background">
-            </div>
-            <div class="relative z-10 flex flex-col md:flex-row items-center gap-gutter">
-                <a href="Home nest organization product/product.html?id=tissue_box" class="w-full md:w-1/2 aspect-[4/5] bg-surface-variant overflow-hidden shadow-2xl block cursor-pointer">
-                    <img class="showcase-img w-full h-full object-cover scale-100 group-hover:scale-105 transition-transform duration-[1500ms]" data-id="tissue_box" src="all picture/3. টিস্যু বক্স/Screenshot 2026-05-26 101959.png" alt="Luxury Tissue Box">
-                </a>
-                <div class="w-full md:w-1/2 space-y-6 md:-ml-8 md:pl-16 bg-surface/40 backdrop-blur-md p-8 md:p-14 border border-white/20 shadow-xl self-center">
-                    <div class="space-y-4">
-                        <span class="font-label-caps text-label-caps tracking-widest text-secondary">LIVING ROOM ORGANIZER</span>
-                        <h2 class="font-display-lg text-headline-md md:text-[38px] italic leading-tight hover:opacity-80"><a href="Home nest organization product/product.html?id=tissue_box">লাক্সারি টিস্যু বক্স</a></h2>
-                        <p class="font-body-md text-body-md text-on-surface-variant">একটি মসৃণ এবং আধুনিক ডিজাইনের লাক্সারি টিস্যু বক্স যা দৈনন্দিন ব্যবহারের পাশাপাশি আপনার ঘরের সৌন্দর্যকে বাড়িয়ে তুলবে বহুণ। এটি স্টাইল ও সুবিধার এক অপূর্ব সংমিশ্রণ।</p>
+            <!-- Card 3: Tissue Box -->
+            <article class="w-full bg-surface/85 backdrop-blur-md border border-outline-variant/40 rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300 flex flex-col md:flex-row" id="block-tissue_box">
+                <div class="relative w-full md:w-1/2 aspect-[4/3] md:aspect-auto md:min-h-[300px] bg-[#f4f6fa] overflow-hidden flex-shrink-0">
+                    <iframe class="w-full h-full border-0 block" src="studio3d/index.html?product=tissue-box&amp;solo=1" title="লাক্সারি টিস্যু বক্স 3D" loading="lazy"></iframe>
+                </div>
+                <div class="w-full md:w-1/2 p-6 md:p-8 flex flex-col justify-between gap-4">
+                    <div>
+                        <span class="font-label-caps text-[10px] tracking-widest text-secondary uppercase">LIVING ROOM ORGANIZER</span>
+                        <h2 class="font-display-lg text-2xl italic leading-snug text-primary hover:opacity-80 mt-1.5"><a href="Home nest organization product/product.html?id=tissue_box">লাক্সারি টিস্যু বক্স</a></h2>
+                        <p class="font-body-md text-sm text-on-surface-variant mt-2.5 leading-relaxed">মসৃণ ও আধুনিক ডিজাইনের লাক্সারি টিস্যু বক্স যা দৈনন্দিন ব্যবহারের পাশাপাশি ঘরের সৌন্দর্য বাড়িয়ে তোলে।</p>
                     </div>
-                    <div class="flex flex-col items-start gap-4">
-                        <span class="font-headline-sm text-headline-sm">৳৭৫০</span>
-                        <div class="flex flex-wrap gap-4 w-full">
-                            <button onclick="buyNow('tissue_box')" class="flex-1 md:flex-none px-6 py-4 bg-primary text-on-primary rounded-full font-label-caps text-label-caps hover:bg-secondary transition-all duration-300 active:scale-95 text-center">Buy Now</button>
-                            <button onclick="addToCart('tissue_box')" class="flex-1 md:flex-none px-6 py-4 border border-primary text-primary rounded-full font-label-caps text-label-caps hover:bg-primary hover:text-on-primary transition-all duration-300 active:scale-95 text-center">Add to Cart</button>
+                    <div class="space-y-3 pt-3 border-t border-outline-variant/20">
+                        <div class="font-headline-sm text-xl font-semibold text-primary">৳৭৫০</div>
+                        <div class="flex gap-3">
+                            <button onclick="buyNow('tissue_box')" class="flex-1 px-5 py-2.5 bg-primary text-on-primary rounded-full font-label-caps text-[11px] tracking-wider hover:bg-secondary transition-all duration-300 active:scale-95 text-center">Buy Now</button>
+                            <button onclick="addToCart('tissue_box')" class="flex-1 px-5 py-2.5 border border-primary text-primary rounded-full font-label-caps text-[11px] tracking-wider hover:bg-primary hover:text-on-primary transition-all duration-300 active:scale-95 text-center">Add to Cart</button>
                         </div>
                     </div>
                 </div>
-            </div>
-        </div>
+            </article>
 
-        <!-- Block 4: Cosmetic Box (Reversed) -->
-        <div class="relative group" id="block-cosmetic_box">
-            <div class="absolute inset-0 z-0 pointer-events-none flex items-center justify-center overflow-hidden">
-                <img class="aura-blur w-full h-full object-cover" src="all picture/4. কসমেটিকস স্টোরেজ বক্স/Screenshot 2026-05-26 103553.png" alt="Aura background">
-            </div>
-            <div class="relative z-10 flex flex-col md:flex-row-reverse items-center gap-gutter">
-                <a href="Home nest organization product/product.html?id=cosmetic_box" class="w-full md:w-1/2 aspect-[4/5] bg-surface-variant overflow-hidden shadow-2xl block cursor-pointer">
-                    <img class="showcase-img w-full h-full object-cover scale-100 group-hover:scale-105 transition-transform duration-[1500ms]" data-id="cosmetic_box" src="all picture/4. কসমেটিকস স্টোরেজ বক্স/Screenshot 2026-05-26 103553.png" alt="Cosmetics Storage Box">
-                </a>
-                <div class="w-full md:w-1/2 space-y-6 md:-mr-8 md:pr-16 bg-surface/40 backdrop-blur-md p-8 md:p-14 border border-white/20 shadow-xl self-center">
-                    <div class="space-y-4">
-                        <span class="font-label-caps text-label-caps tracking-widest text-secondary">PERSONAL CARE STORAGE</span>
-                        <h2 class="font-display-lg text-headline-md md:text-[38px] italic leading-tight hover:opacity-80"><a href="Home nest organization product/product.html?id=cosmetic_box">কসমেটিকস স্টোরেজ বক্স</a></h2>
-                        <p class="font-body-md text-body-md text-on-surface-variant">আপনার সব কসমেটিকস সুন্দরভাবে গুছিয়ে রাখার একটি চমৎকার সমাধান। এতে রয়েছে বিভিন্ন কমপার্টমেন্ট এবং প্রিমিয়াম ক্রিস্টাল-ক্লিয়ার এক্রিলিক বা কাঠের নান্দনিক ফিনিশিং।</p>
+            <!-- Card 4: Cosmetic Box -->
+            <article class="w-full bg-surface/85 backdrop-blur-md border border-outline-variant/40 rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300 flex flex-col md:flex-row" id="block-cosmetic_box">
+                <div class="relative w-full md:w-1/2 aspect-[4/3] md:aspect-auto md:min-h-[300px] bg-[#f4f6fa] overflow-hidden flex-shrink-0">
+                    <iframe class="w-full h-full border-0 block" src="studio3d/index.html?product=storage-tray&amp;solo=1" title="কসমেটিকস স্টোরেজ বক্স 3D" loading="lazy"></iframe>
+                </div>
+                <div class="w-full md:w-1/2 p-6 md:p-8 flex flex-col justify-between gap-4">
+                    <div>
+                        <span class="font-label-caps text-[10px] tracking-widest text-secondary uppercase">PERSONAL CARE STORAGE</span>
+                        <h2 class="font-display-lg text-2xl italic leading-snug text-primary hover:opacity-80 mt-1.5"><a href="Home nest organization product/product.html?id=cosmetic_box">কসমেটিকস স্টোরেজ বক্স</a></h2>
+                        <p class="font-body-md text-sm text-on-surface-variant mt-2.5 leading-relaxed">সব কসমেটিকস সুন্দরভাবে গুছিয়ে রাখার চমৎকার সমাধান, প্রিমিয়াম ক্রিস্টাল-ক্লিয়ার ও নান্দনিক ফিনিশিং।</p>
                     </div>
-                    <div class="flex flex-col items-start gap-4">
-                        <span class="font-headline-sm text-headline-sm">৳১,১৫০</span>
-                        <div class="flex flex-wrap gap-4 w-full">
-                            <button onclick="buyNow('cosmetic_box')" class="flex-1 md:flex-none px-6 py-4 bg-primary text-on-primary rounded-full font-label-caps text-label-caps hover:bg-secondary transition-all duration-300 active:scale-95 text-center">Buy Now</button>
-                            <button onclick="addToCart('cosmetic_box')" class="flex-1 md:flex-none px-6 py-4 border border-primary text-primary rounded-full font-label-caps text-label-caps hover:bg-primary hover:text-on-primary transition-all duration-300 active:scale-95 text-center">Add to Cart</button>
+                    <div class="space-y-3 pt-3 border-t border-outline-variant/20">
+                        <div class="font-headline-sm text-xl font-semibold text-primary">৳১,১৫০</div>
+                        <div class="flex gap-3">
+                            <button onclick="buyNow('cosmetic_box')" class="flex-1 px-5 py-2.5 bg-primary text-on-primary rounded-full font-label-caps text-[11px] tracking-wider hover:bg-secondary transition-all duration-300 active:scale-95 text-center">Buy Now</button>
+                            <button onclick="addToCart('cosmetic_box')" class="flex-1 px-5 py-2.5 border border-primary text-primary rounded-full font-label-caps text-[11px] tracking-wider hover:bg-primary hover:text-on-primary transition-all duration-300 active:scale-95 text-center">Add to Cart</button>
                         </div>
                     </div>
                 </div>
-            </div>
-        </div>
+            </article>
 
-        <!-- Block 5: Hanging Tub -->
-        <div class="relative group" id="block-hanging_tub">
-            <div class="absolute inset-0 z-0 pointer-events-none flex items-center justify-center overflow-hidden">
-                <img class="aura-blur w-full h-full object-cover" src="all picture/5. ওয়াল হ্যাঙ্গিং টব/Screenshot 2026-05-26 103152.png" alt="Aura background">
-            </div>
-            <div class="relative z-10 flex flex-col md:flex-row items-center gap-gutter">
-                <a href="Home nest organization product/product.html?id=hanging_tub" class="w-full md:w-1/2 aspect-[4/5] bg-surface-variant overflow-hidden shadow-2xl block cursor-pointer">
-                    <img class="showcase-img w-full h-full object-cover scale-100 group-hover:scale-105 transition-transform duration-[1500ms]" data-id="hanging_tub" src="all picture/5. ওয়াল হ্যাঙ্গিং টব/Screenshot 2026-05-26 103152.png" alt="Wall Hanging Flower Tub">
-                </a>
-                <div class="w-full md:w-1/2 space-y-6 md:-ml-8 md:pl-16 bg-surface/40 backdrop-blur-md p-8 md:p-14 border border-white/20 shadow-xl self-center">
-                    <div class="space-y-4">
-                        <span class="font-label-caps text-label-caps tracking-widest text-secondary">WALL DECOR &amp; PLANTS</span>
-                        <h2 class="font-display-lg text-headline-md md:text-[38px] italic leading-tight hover:opacity-80"><a href="Home nest organization product/product.html?id=hanging_tub">ওয়াল হ্যাঙ্গিং ফ্লাওয়ার টব</a></h2>
-                        <p class="font-body-md text-body-md text-on-surface-variant">অল্প জায়গায় দেয়ালে টাঙানোর উপযোগী এই ফ্লাওয়ার টবগুলো আপনার ঘরকে সতেজ সবুজ পাতা ও শৈল্পিক ডিজাইনে সাজিয়ে তুলবে, যা যেকোনো ঘরে নিয়ে আসবে প্রাণবন্ততা।</p>
+            <!-- Card 5: Hanging Tub -->
+            <article class="w-full bg-surface/85 backdrop-blur-md border border-outline-variant/40 rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300 flex flex-col md:flex-row" id="block-hanging_tub">
+                <div class="relative w-full md:w-1/2 aspect-[4/3] md:aspect-auto md:min-h-[300px] bg-[#f4f6fa] overflow-hidden flex-shrink-0">
+                    <iframe class="w-full h-full border-0 block" src="studio3d/index.html?product=wall-vase&amp;solo=1" title="ওয়াল হ্যাঙ্গিং ফ্লাওয়ার টব 3D" loading="lazy"></iframe>
+                </div>
+                <div class="w-full md:w-1/2 p-6 md:p-8 flex flex-col justify-between gap-4">
+                    <div>
+                        <span class="font-label-caps text-[10px] tracking-widest text-secondary uppercase">WALL DECOR &amp; PLANTS</span>
+                        <h2 class="font-display-lg text-2xl italic leading-snug text-primary hover:opacity-80 mt-1.5"><a href="Home nest organization product/product.html?id=hanging_tub">ওয়াল হ্যাঙ্গিং ফ্লাওয়ার টব</a></h2>
+                        <p class="font-body-md text-sm text-on-surface-variant mt-2.5 leading-relaxed">অল্প জায়গায় দেয়ালে টাঙানোর উপযোগী ফ্লাওয়ার টব যা আপনার ঘরকে সতেজ ও শৈল্পিক ডিজাইনে সাজিয়ে তুলবে।</p>
                     </div>
-                    <div class="flex flex-col items-start gap-4">
-                        <span class="font-headline-sm text-headline-sm">৳২৮০</span>
-                        <div class="flex flex-wrap gap-4 w-full">
-                            <button onclick="buyNow('hanging_tub')" class="flex-1 md:flex-none px-6 py-4 bg-primary text-on-primary rounded-full font-label-caps text-label-caps hover:bg-secondary transition-all duration-300 active:scale-95 text-center">Buy Now</button>
-                            <button onclick="addToCart('hanging_tub')" class="flex-1 md:flex-none px-6 py-4 border border-primary text-primary rounded-full font-label-caps text-label-caps hover:bg-primary hover:text-on-primary transition-all duration-300 active:scale-95 text-center">Add to Cart</button>
+                    <div class="space-y-3 pt-3 border-t border-outline-variant/20">
+                        <div class="font-headline-sm text-xl font-semibold text-primary">৳২৮০</div>
+                        <div class="flex gap-3">
+                            <button onclick="buyNow('hanging_tub')" class="flex-1 px-5 py-2.5 bg-primary text-on-primary rounded-full font-label-caps text-[11px] tracking-wider hover:bg-secondary transition-all duration-300 active:scale-95 text-center">Buy Now</button>
+                            <button onclick="addToCart('hanging_tub')" class="flex-1 px-5 py-2.5 border border-primary text-primary rounded-full font-label-caps text-[11px] tracking-wider hover:bg-primary hover:text-on-primary transition-all duration-300 active:scale-95 text-center">Add to Cart</button>
                         </div>
                     </div>
                 </div>
-            </div>
+            </article>
         </div>
     </section>
 
@@ -495,7 +355,7 @@
     <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
         <div class="col-span-1 mb-8 md:mb-0">
             <div class="text-headline-sm font-headline-sm text-primary mb-4">
-                <img alt="Home Nest Organization" class="w-auto object-contain h-20" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCp-FhD0OGms9_QYxFukrPtmWAU2ymIkbZ-QojwxJEkdUazBxam-OpxGwyoH5nw-HzfHuqRnDt7mlznM3HQs9xyGwAbcr9EosqHQ3B4D_3qDVAKVluAVKLk5zpEVuYJKuiE4tGJS4fPzgfxDR8EEI-JwzPSMEvkDgkokHQeAE3KX_2Kr8MdHawUWzAiBvCCkuuGyTAv2HOuIOcK30Zug8kMls4mJtTxQnM8HRb2vKyixPa7aZtBGjKLwOz7dyMrQnbxqiHhDSg5qx4">
+                <div class="hn-3d-logo h-24 w-24" data-logo-base="logo3d/hn" aria-label="Home Nest Organization"></div>
             </div>
             <p class="font-body-md text-body-md text-on-surface-variant pr-8 mt-4">
                 Redefining home organization and curation. A sanctuary of exceptional design objects and neat configurations.
@@ -583,7 +443,7 @@
             image: "all picture/3. টিস্যু বক্স/Screenshot 2026-05-26 101959.png",
             images: [
                 "all picture/3. টিস্যু বক্স/Screenshot 2026-05-26 101959.png",
-                "all picture/3. টিস্যু باکس/Screenshot 2026-05-26 102034.png",
+                "all picture/3. টিস্যু বক্স/Screenshot 2026-05-26 102034.png",
                 "all picture/3. টিস্যু বক্স/Screenshot 2026-05-26 102059.png"
             ],
             color: "CLASSIC BLACK",
@@ -693,166 +553,6 @@
         e.target.reset();
     }
 
-    // Carousel 3D Overlapping Logic
-    const carousel = document.getElementById('carousel');
-    const items = Array.from(carousel.querySelectorAll('.product-item'));
-    let currentIndex = 4; // Middle item starts as active
-    let autoplayInterval;
-
-    function updateCarousel() {
-        items.forEach((item, index) => {
-            item.classList.remove('active', 'prev-1', 'prev-2', 'next-1', 'next-2');
-            const details = item.querySelector('.details');
-            const img = item.querySelector('img');
-            
-            details.style.opacity = '0';
-            img.classList.add('grayscale');
-
-            let diff = index - currentIndex;
-
-            // Loop around logic
-            if (diff < -2) diff += items.length;
-            if (diff > 2) diff -= items.length;
-
-            if (diff === 0) {
-                item.classList.add('active');
-                details.style.opacity = '1';
-                img.classList.remove('grayscale');
-            } else if (diff === -1) {
-                item.classList.add('prev-1');
-            } else if (diff === -2) {
-                item.classList.add('prev-2');
-            } else if (diff === 1) {
-                item.classList.add('next-1');
-            } else if (diff === 2) {
-                item.classList.add('next-2');
-            } else {
-                // Hide other items
-                item.style.opacity = '0';
-                item.style.pointerEvents = 'none';
-                return;
-            }
-            item.style.opacity = '';
-            item.style.pointerEvents = 'auto';
-        });
-    }
-
-    // Autoplay configuration (every 4 seconds)
-    function startAutoplay() {
-        stopAutoplay();
-        autoplayInterval = setInterval(() => {
-            currentIndex = (currentIndex + 1) % items.length;
-            updateCarousel();
-        }, 4000);
-    }
-
-    function stopAutoplay() {
-        if (autoplayInterval) {
-            clearInterval(autoplayInterval);
-        }
-    }
-
-    // Drag / Swipe Interaction Setup
-    let isDragging = false;
-    let startX = 0;
-    let currentX = 0;
-
-    // Mouse Events
-    carousel.addEventListener('mousedown', (e) => {
-        isDragging = true;
-        startX = e.clientX;
-        stopAutoplay();
-    });
-
-    carousel.addEventListener('mousemove', (e) => {
-        if (!isDragging) return;
-        currentX = e.clientX;
-    });
-
-    window.addEventListener('mouseup', (e) => {
-        if (!isDragging) return;
-        handleDragEnd();
-    });
-
-    // Touch Events (Mobile support)
-    carousel.addEventListener('touchstart', (e) => {
-        isDragging = true;
-        startX = e.touches[0].clientX;
-        stopAutoplay();
-    }, { passive: true });
-
-    carousel.addEventListener('touchmove', (e) => {
-        if (!isDragging) return;
-        currentX = e.touches[0].clientX;
-    }, { passive: true });
-
-    carousel.addEventListener('touchend', () => {
-        if (!isDragging) return;
-        handleDragEnd();
-    });
-
-    function handleDragEnd() {
-        isDragging = false;
-        const diffX = currentX - startX;
-        const threshold = 50; // minimum drag distance in pixels to trigger slide
-
-        if (Math.abs(diffX) > threshold) {
-            if (diffX > 0) {
-                // Dragged right -> Show previous
-                currentIndex = (currentIndex - 1 + items.length) % items.length;
-            } else {
-                // Dragged left -> Show next
-                currentIndex = (currentIndex + 1) % items.length;
-            }
-            updateCarousel();
-        }
-        
-        startX = 0;
-        currentX = 0;
-        startAutoplay();
-    }
-
-    // Carousel item clicking
-    items.forEach((item, index) => {
-        item.addEventListener('click', (e) => {
-            // Ignore if it was a drag gesture
-            if (Math.abs(currentX - startX) > 10) return;
-
-            if (index === currentIndex) {
-                // Active item clicked: smooth scroll to its showcase block below
-                const id = item.dataset.id;
-                const target = document.getElementById('block-' + id);
-                if (target) {
-                    target.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                }
-            } else {
-                // Side item clicked: bring it to center first
-                currentIndex = index;
-                updateCarousel();
-                stopAutoplay();
-                startAutoplay();
-            }
-        });
-    });
-
-    // Mouse wheel interaction for carousel
-    let lastWheel = 0;
-    carousel.addEventListener('wheel', (e) => {
-        e.preventDefault();
-        const now = Date.now();
-        if (now - lastWheel < 800) return; // Debounce wheel
-        
-        stopAutoplay();
-        if (e.deltaY > 0) {
-            currentIndex = (currentIndex + 1) % items.length;
-        } else {
-            currentIndex = (currentIndex - 1 + items.length) % items.length;
-        }
-        updateCarousel();
-        startAutoplay();
-        lastWheel = now;
-    }, { passive: false });
-
     // Floating Nav Hide on Scroll
     let lastScroll = 0;
     const nav = document.querySelector('nav');
@@ -866,34 +566,145 @@
         lastScroll = currentScroll;
     });
 
-    // Showcase images 3-second slideshow cycling
+    // Showcase images 5-second crossfade slideshow with left/right arrows (zero layout shift)
     function initShowcaseSlideshow() {
-        const showcaseImages = document.querySelectorAll('.showcase-img');
-        showcaseImages.forEach(img => {
-            const productId = img.dataset.id;
+        const sliders = document.querySelectorAll('.showcase-slider');
+        sliders.forEach(slider => {
+            const productId = slider.dataset.id;
             const product = PRODUCTS[productId];
-            if (!product || !product.images || product.images.length <= 1) return;
-            
-            let imgIndex = 0;
-            setInterval(() => {
-                imgIndex = (imgIndex + 1) % product.images.length;
-                
-                // Add a beautiful smooth fade transition by briefly reducing opacity
-                img.style.transition = 'opacity 0.4s ease';
-                img.style.opacity = '0';
-                
-                setTimeout(() => {
-                    img.src = product.images[imgIndex];
-                    img.style.opacity = '1';
-                }, 400);
-            }, 3000);
+            if (!product || !product.images || product.images.length === 0) return;
+
+            const slidesWrap = slider.querySelector('.showcase-slides');
+            const dotsWrap = slider.querySelector('.slider-dots');
+            const prevBtn = slider.querySelector('.slider-prev');
+            const nextBtn = slider.querySelector('.slider-next');
+            const frame3d = slider.querySelector('.solo-3d-frame');
+            const toggleBtn = slider.querySelector('.view-mode-toggle');
+            const images = product.images;
+
+            if (frame3d && toggleBtn) {
+                if (prevBtn) prevBtn.style.display = 'none';
+                if (nextBtn) nextBtn.style.display = 'none';
+                if (dotsWrap) dotsWrap.style.display = 'none';
+
+                toggleBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    const is3d = toggleBtn.dataset.mode === '3d';
+                    if (is3d) {
+                        toggleBtn.dataset.mode = 'photos';
+                        toggleBtn.textContent = '3D View';
+                        frame3d.style.display = 'none';
+                        if (images.length > 1) {
+                            if (prevBtn) prevBtn.style.display = '';
+                            if (nextBtn) nextBtn.style.display = '';
+                            if (dotsWrap) dotsWrap.style.display = '';
+                        }
+                    } else {
+                        toggleBtn.dataset.mode = '3d';
+                        toggleBtn.textContent = 'Photos';
+                        frame3d.style.display = 'block';
+                        if (prevBtn) prevBtn.style.display = 'none';
+                        if (nextBtn) nextBtn.style.display = 'none';
+                        if (dotsWrap) dotsWrap.style.display = 'none';
+                    }
+                });
+            }
+
+            // Preload & build stacked absolute slides so image transitions never shift layout
+            slidesWrap.innerHTML = '';
+            const slideEls = images.map((src, idx) => {
+                const pre = new Image();
+                pre.src = src;
+
+                const img = document.createElement('img');
+                img.src = src;
+                img.alt = product.name;
+                img.decoding = 'async';
+                img.className = 'showcase-slide absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ease-in-out ' +
+                    (idx === 0 ? 'opacity-100 z-[1]' : 'opacity-0 z-0');
+                slidesWrap.appendChild(img);
+                return img;
+            });
+
+            // Build dot indicators
+            let dotEls = [];
+            if (dotsWrap && images.length > 1) {
+                dotsWrap.innerHTML = '';
+                dotEls = images.map((_, idx) => {
+                    const dot = document.createElement('button');
+                    dot.type = 'button';
+                    dot.setAttribute('aria-label', `Image ${idx + 1}`);
+                    dot.className = 'h-1.5 rounded-full transition-all duration-300 cursor-pointer ' +
+                        (idx === 0 ? 'w-4 bg-primary' : 'w-1.5 bg-surface/80 hover:bg-primary/60');
+                    dot.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        goTo(idx);
+                        resetTimer();
+                    });
+                    dotsWrap.appendChild(dot);
+                    return dot;
+                });
+            }
+
+            if (images.length <= 1) {
+                if (prevBtn) prevBtn.style.display = 'none';
+                if (nextBtn) nextBtn.style.display = 'none';
+                return;
+            }
+
+            let current = 0;
+            let timerId = null;
+
+            function goTo(nextIdx) {
+                const target = (nextIdx + images.length) % images.length;
+                if (target === current) return;
+
+                slideEls[current].classList.remove('opacity-100', 'z-[1]');
+                slideEls[current].classList.add('opacity-0', 'z-0');
+
+                slideEls[target].classList.remove('opacity-0', 'z-0');
+                slideEls[target].classList.add('opacity-100', 'z-[1]');
+
+                if (dotEls.length) {
+                    dotEls[current].className = 'h-1.5 w-1.5 rounded-full transition-all duration-300 cursor-pointer bg-surface/80 hover:bg-primary/60';
+                    dotEls[target].className = 'h-1.5 w-4 rounded-full transition-all duration-300 cursor-pointer bg-primary';
+                }
+                current = target;
+            }
+
+            function resetTimer() {
+                if (timerId) clearInterval(timerId);
+                timerId = setInterval(() => {
+                    goTo(current + 1);
+                }, 5000);
+            }
+
+            if (prevBtn) {
+                prevBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    goTo(current - 1);
+                    resetTimer();
+                });
+            }
+
+            if (nextBtn) {
+                nextBtn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    goTo(current + 1);
+                    resetTimer();
+                });
+            }
+
+            resetTimer();
         });
     }
 
     // Initialize
-    updateCarousel();
     updateCartCount();
-    startAutoplay();
     initShowcaseSlideshow();
 
     // Mobile Hamburger Menu
@@ -929,142 +740,8 @@
             if (menuOpen) { closeMobileMenu(); } else { openMobileMenu(); }
         });
     }
-
-    // --- Premium Scroll-Driven Canvas Background Animation ---
-    const bgCanvas = document.getElementById('bg-scroll-canvas');
-    const bgCtx = bgCanvas.getContext('2d');
-    const frameCount = 240;
-    const frames = [];
-    let imagesLoadedCount = 0;
-    const showcaseSection = document.getElementById('showcase');
-    let currentFrameIndex = 1;
-
-    function getFrameUrl(index) {
-        const paddedIndex = String(index).padStart(3, '0');
-        return `ezgif-27d0a0e0b31e8dbd-jpg/ezgif-frame-${paddedIndex}.jpg`;
-    }
-
-    function drawImageResponsive(ctx, img) {
-        const canvas = ctx.canvas;
-        const iw = img.width;
-        const ih = img.height;
-        if (!iw || !ih) return;
-        
-        const cw = canvas.width;
-        const ch = canvas.height;
-        ctx.clearRect(0, 0, cw, ch);
-
-        // Universal "cover" mode to span full width and height on both mobile and desktop devices
-        const r = Math.min(cw / iw, ch / ih);
-        let nw = iw * r;
-        let nh = ih * r;
-        let ar = 1;
-        
-        if (nw < cw) ar = cw / nw;
-        if (Math.abs(ar - 1) < 1e-14 && nh < ch) ar = ch / nh;
-        nw *= ar;
-        nh *= ar;
-        
-        const srcW = iw / (nw / cw);
-        const srcH = ih / (nh / ch);
-        const srcX = (iw - srcW) * 0.5;
-        const srcY = (ih - srcH) * 0.5;
-        
-        ctx.drawImage(img, srcX, srcY, srcW, srcH, 0, 0, cw, ch);
-    }
-
-    function renderCanvasFrame() {
-        const img = frames[currentFrameIndex];
-        if (img && img.complete) {
-            drawImageResponsive(bgCtx, img);
-        }
-    }
-
-    function preloadFrames() {
-        for (let i = 1; i <= frameCount; i++) {
-            const img = new Image();
-            img.src = getFrameUrl(i);
-            img.onload = () => {
-                imagesLoadedCount++;
-                if (i === 1) {
-                    requestAnimationFrame(renderCanvasFrame);
-                }
-            };
-            frames[i] = img;
-        }
-    }
-
-    function resizeCanvas() {
-        const dpr = window.devicePixelRatio || 1;
-        bgCanvas.width = window.innerWidth * dpr;
-        bgCanvas.height = window.innerHeight * dpr;
-        requestAnimationFrame(renderCanvasFrame);
-    }
-
-    function handleScrollAnimation() {
-        if (!showcaseSection) return;
-        
-        const rect = showcaseSection.getBoundingClientRect();
-        const scrollTop = window.scrollY;
-        const windowHeight = window.innerHeight;
-        
-        const sectionTop = showcaseSection.offsetTop;
-        const sectionHeight = showcaseSection.offsetHeight;
-        
-        // Start fading in as the showcase section enters the screen
-        const fadeStart = sectionTop - windowHeight;
-        // Reach full visibility when top of showcase hits top of screen
-        const fadeFull = sectionTop;
-        // Start fading out when bottom of showcase starts leaving screen
-        const fadeOutStart = sectionTop + sectionHeight - windowHeight;
-        // Fully faded out when bottom of showcase is out of view
-        const fadeOutEnd = sectionTop + sectionHeight;
-        
-        let opacity = 0;
-        
-        if (scrollTop > fadeStart && scrollTop < fadeOutEnd) {
-            if (scrollTop < fadeFull) {
-                // Fading in
-                opacity = (scrollTop - fadeStart) / (fadeFull - fadeStart);
-            } else if (scrollTop > fadeOutStart) {
-                // Fading out
-                opacity = 1 - ((scrollTop - fadeOutStart) / (fadeOutEnd - fadeOutStart));
-            } else {
-                // Fully visible
-                opacity = 1;
-            }
-        } else {
-            opacity = 0;
-        }
-        
-        // Premium background backdrop: responsive opacity (35% for desktop elegance, 45% for high visibility on mobile screens)
-        const maxOpacity = window.innerWidth < 768 ? 0.45 : 0.35;
-        bgCanvas.style.opacity = (opacity * maxOpacity).toFixed(3);
-        
-        if (opacity > 0) {
-            // Map scroll progress in range to frame index (1 to 240)
-            const totalScrollRange = sectionHeight + windowHeight;
-            const currentScrollOffset = scrollTop - (sectionTop - windowHeight);
-            let progress = currentScrollOffset / totalScrollRange;
-            
-            progress = Math.max(0, Math.min(1, progress));
-            
-            const targetFrameIndex = Math.max(1, Math.min(frameCount, Math.floor(progress * frameCount) + 1));
-            
-            if (targetFrameIndex !== currentFrameIndex) {
-                currentFrameIndex = targetFrameIndex;
-                requestAnimationFrame(renderCanvasFrame);
-            }
-        }
-    }
-
-    // Initialize scroll animation systems
-    preloadFrames();
-    resizeCanvas();
-    window.addEventListener('resize', resizeCanvas);
-    window.addEventListener('scroll', handleScrollAnimation, { passive: true });
-    // Initial call to set current state
-    handleScrollAnimation();
 </script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="logo3d/logo3d.js"></script>
 </body>
 </html>
