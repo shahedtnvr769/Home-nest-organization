@@ -129,9 +129,9 @@
     <!-- TopNavBar -->
     <nav
         class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-xl border-b border-outline-variant/30 transition-transform duration-300">
-        <div class="flex items-center w-full px-margin-mobile md:px-[40px] py-2 md:py-2.5">
+        <div class="flex items-center w-full px-margin-mobile md:px-[40px] py-1.5 md:py-2.5">
             <a href="index.html" class="text-headline-md font-headline-md tracking-tighter text-primary flex-shrink-0">
-                <div class="hn-3d-logo h-12 w-12 md:h-14 md:w-14" data-logo-base="logo3d/hn"
+                <div class="hn-3d-logo h-10 w-10 md:h-14 md:w-14" data-logo-base="logo3d/hn"
                     aria-label="Home Nest Organization"></div>
             </a>
             <div class="hidden md:flex items-center gap-gutter flex-1 justify-center">
@@ -185,34 +185,34 @@
             Cart</a>
     </div>
 
-    <main class="pt-16">
-        <!-- Hero Section: Full-width Interactive 3D Product Studio + Seamless Smoky Left Overlay -->
+    <main class="pt-[54px] md:pt-16">
+        <!-- Hero Section: Full-width Interactive 3D Product Studio + Seamless Smoky Left Overlay (Side-by-side on both mobile & desktop) -->
         <section id="shop"
-            class="relative w-full md:h-[640px] bg-[#f4f6fa] overflow-hidden border-b border-outline-variant/20 flex flex-col md:block">
+            class="relative w-full h-[260px] sm:h-[380px] md:h-[640px] bg-[#f4f6fa] overflow-hidden border-b border-outline-variant/20 block">
             <!-- Full-Width Live 3D Studio Stage (Right-shifted product + moving background across entire hero) -->
-            <div class="relative w-full h-[420px] sm:h-[460px] md:h-full md:absolute md:inset-0 order-2 md:order-none">
+            <div class="absolute inset-0 w-full h-full">
                 <iframe src="studio3d/index.html?hero=1" title="Home Nest 3D Product Studio"
                     class="w-full h-full border-0 block" loading="eager"></iframe>
             </div>
 
             <!-- Seamless Translucent Smoky Dark Veil (No hard seam; lets moving background subtly show through) -->
-            <div aria-hidden="true" class="pointer-events-none hidden md:block absolute inset-y-0 left-0 w-[72%] z-[5]"
-                style="background: linear-gradient(90deg, rgba(12,12,15,0.80) 0%, rgba(12,12,15,0.62) 34%, rgba(12,12,15,0.28) 62%, rgba(12,12,15,0) 100%);">
+            <div aria-hidden="true" class="pointer-events-none absolute inset-y-0 left-0 w-[68%] md:w-[72%] z-[5]"
+                style="background: linear-gradient(90deg, rgba(12,12,15,0.84) 0%, rgba(12,12,15,0.68) 38%, rgba(12,12,15,0.32) 66%, rgba(12,12,15,0) 100%);">
             </div>
 
-            <!-- Left Half: Larger Champagne-Gold Home Nest text + White Bengali intro + 5 product list -->
+            <!-- Left Half: Gold Home Nest text + Bengali intro + 5 product list -->
             <div
-                class="relative md:absolute md:inset-y-0 md:left-0 z-10 w-full md:w-[48%] flex flex-col justify-center px-6 sm:px-10 md:pl-14 md:pr-6 pt-8 pb-8 md:py-10 bg-gradient-to-b from-[#0e0e11]/95 via-[#0e0e11]/85 to-[#0e0e11]/70 md:bg-none pointer-events-none order-1 md:order-none">
+                class="absolute inset-y-0 left-0 z-10 w-[52%] sm:w-[50%] md:w-[48%] flex flex-col justify-center px-2.5 sm:px-6 md:pl-14 md:pr-6 py-2 md:py-10 pointer-events-none">
                 <div class="max-w-lg">
-                    <div class="flex items-center gap-6 mb-5">
+                    <div class="flex items-center gap-3 md:gap-6 mb-1.5 md:mb-5">
                         <h1
-                            class="font-display-lg italic font-semibold text-4xl sm:text-5xl md:text-[58px] tracking-tight leading-none text-transparent bg-clip-text bg-gradient-to-b from-[#f6d5a4] via-[#e2a86c] to-[#c4834b]">
+                            class="font-display-lg italic font-semibold text-[18px] sm:text-4xl md:text-[58px] tracking-tight leading-none text-transparent bg-clip-text bg-gradient-to-b from-[#f6d5a4] via-[#e2a86c] to-[#c4834b]">
                             Home Nest
                         </h1>
                         <span aria-hidden="true"
-                            class="hidden sm:block h-[1px] w-14 bg-gradient-to-r from-[#e2a86c]/70 to-transparent"></span>
+                            class="hidden sm:block h-[1px] w-10 md:w-14 bg-gradient-to-r from-[#e2a86c]/70 to-transparent"></span>
                     </div>
-                    <p class="text-[13px] sm:text-[14px] leading-[1.9] text-[#ebe6dc]/90 font-normal"
+                    <p class="text-[7.5px] sm:text-[11.5px] md:text-[14px] leading-[1.35] sm:leading-[1.7] md:leading-[1.9] text-[#ebe6dc]/90 font-normal line-clamp-3 sm:line-clamp-none"
                         style="font-family: 'Noto Serif Bengali', serif;">
                         আপনার ঘরকে করে তুলুন আরও পরিপাটি, উষ্ণ এবং নান্দনিক। হোম নেস্ট অর্গানাইজেশন নিয়ে এসেছে আধুনিক
                         জীবনযাপনের সাথে মানানসই প্রিমিয়াম মানের হোম ডেকোর ও স্টোরেজ সলিউশন। প্রতিটি পণ্য নিখুঁত
@@ -220,30 +220,30 @@
                         শৈল্পিক রূপ। অগোছালো ঘরকে সুন্দরভাবে গুছিয়ে রাখতে আমাদের প্রতিটি কালেকশন হতে পারে আপনার বিশ্বস্ত
                         সঙ্গী।
                     </p>
-                    <div class="mt-6 pt-5 border-t border-white/15 pointer-events-auto"
+                    <div class="mt-1.5 sm:mt-3.5 md:mt-6 pt-1.5 sm:pt-3 md:pt-5 border-t border-white/15 pointer-events-auto"
                         style="font-family: 'Noto Serif Bengali', serif;">
-                        <p class="text-[15px] sm:text-[16px] font-medium text-[#e0a670] tracking-wide mb-2.5">আমাদের
+                        <p class="text-[8.5px] sm:text-[12.5px] md:text-[16px] font-medium text-[#e0a670] tracking-wide mb-0.5 sm:mb-2 md:mb-2.5">আমাদের
                             কালেকশন সমূহ</p>
-                        <ol class="divide-y divide-white/10 text-[13.5px] sm:text-[14.5px] font-normal text-[#f2ede4]">
+                        <ol class="divide-y divide-white/10 text-[7.5px] sm:text-[11.5px] md:text-[14.5px] font-normal text-[#f2ede4]">
                             <li><a href="#block-table_mat"
-                                    class="py-2 flex items-center gap-3 hover:text-[#f0c08a] transition-colors"><span
-                                        class="text-[#dfa46c] font-medium w-5">১.</span><span>প্রিমিয়াম জুট টেবিল
+                                    class="py-0.5 sm:py-1.5 md:py-2 flex items-center gap-1 sm:gap-2.5 md:gap-3 hover:text-[#f0c08a] transition-colors"><span
+                                        class="text-[#dfa46c] font-medium w-3 md:w-5 flex-shrink-0">১.</span><span class="truncate md:whitespace-normal">প্রিমিয়াম জুট টেবিল
                                         ম্যাট</span></a></li>
                             <li><a href="#block-candle_stand"
-                                    class="py-2 flex items-center gap-3 hover:text-[#f0c08a] transition-colors"><span
-                                        class="text-[#dfa46c] font-medium w-5">২.</span><span>ক্রিস্টাল মোমবাতি
+                                    class="py-0.5 sm:py-1.5 md:py-2 flex items-center gap-1 sm:gap-2.5 md:gap-3 hover:text-[#f0c08a] transition-colors"><span
+                                        class="text-[#dfa46c] font-medium w-3 md:w-5 flex-shrink-0">২.</span><span class="truncate md:whitespace-normal">ক্রিস্টাল মোমবাতি
                                         স্ট্যান্ড</span></a></li>
                             <li><a href="#block-tissue_box"
-                                    class="py-2 flex items-center gap-3 hover:text-[#f0c08a] transition-colors"><span
-                                        class="text-[#dfa46c] font-medium w-5">৩.</span><span>লাক্সারি টিস্যু
+                                    class="py-0.5 sm:py-1.5 md:py-2 flex items-center gap-1 sm:gap-2.5 md:gap-3 hover:text-[#f0c08a] transition-colors"><span
+                                        class="text-[#dfa46c] font-medium w-3 md:w-5 flex-shrink-0">৩.</span><span class="truncate md:whitespace-normal">লাক্সারি টিস্যু
                                         বক্স</span></a></li>
                             <li><a href="#block-cosmetic_box"
-                                    class="py-2 flex items-center gap-3 hover:text-[#f0c08a] transition-colors"><span
-                                        class="text-[#dfa46c] font-medium w-5">৪.</span><span>কসমেটিকস স্টোরেজ
+                                    class="py-0.5 sm:py-1.5 md:py-2 flex items-center gap-1 sm:gap-2.5 md:gap-3 hover:text-[#f0c08a] transition-colors"><span
+                                        class="text-[#dfa46c] font-medium w-3 md:w-5 flex-shrink-0">৪.</span><span class="truncate md:whitespace-normal">কসমেটিকস স্টোরেজ
                                         বক্স</span></a></li>
                             <li><a href="#block-hanging_tub"
-                                    class="py-2 flex items-center gap-3 hover:text-[#f0c08a] transition-colors"><span
-                                        class="text-[#dfa46c] font-medium w-5">৫.</span><span>ওয়াল হ্যাঙ্গিং ফ্লাওয়ার
+                                    class="py-0.5 sm:py-1.5 md:py-2 flex items-center gap-1 sm:gap-2.5 md:gap-3 hover:text-[#f0c08a] transition-colors"><span
+                                        class="text-[#dfa46c] font-medium w-3 md:w-5 flex-shrink-0">৫.</span><span class="truncate md:whitespace-normal">ওয়াল হ্যাঙ্গিং ফ্লাওয়ার
                                         টব</span></a></li>
                         </ol>
                     </div>
@@ -256,34 +256,34 @@
             <div class="flex flex-col gap-10 md:gap-14">
                 <!-- Card 1: Table Mat -->
                 <article
-                    class="w-full flex flex-col md:flex-row gap-6 md:gap-8"
+                    class="w-full flex flex-row items-center md:items-stretch gap-2.5 sm:gap-5 md:gap-8"
                     id="block-table_mat">
                     <div
-                        class="relative w-full md:w-[54%] aspect-[4/3] md:aspect-auto md:min-h-[460px] bg-transparent flex-shrink-0">
+                        class="relative w-[45%] md:w-[54%] min-h-[165px] sm:min-h-[260px] md:min-h-[460px] bg-transparent flex-shrink-0">
                         <iframe class="w-full h-full border-0 block bg-transparent" allowtransparency="true"
                             src="studio3d/index.html?product=placemat&amp;solo=1" title="প্রিমিয়াম জুট টেবিল ম্যাট 3D"
                             loading="lazy"></iframe>
                     </div>
-                    <div class="w-full md:w-[46%] bg-surface border border-outline-variant/40 rounded-2xl shadow-md hover:shadow-xl transition-shadow duration-300 p-8 md:p-10 flex flex-col justify-between gap-6 self-center">
+                    <div class="w-[55%] md:w-[46%] bg-surface border border-outline-variant/40 rounded-xl md:rounded-2xl shadow-md hover:shadow-xl transition-shadow duration-300 p-2.5 sm:p-5 md:p-10 flex flex-col justify-between gap-2 sm:gap-4 md:gap-6 self-center">
                         <div>
                             <span class="font-label-caps text-[10px] tracking-widest text-secondary uppercase">DINING
                                 ACCESSORIES</span>
                             <h2
-                                class="font-display-lg text-2xl md:text-3xl italic leading-snug text-primary hover:opacity-80 mt-2">
+                                class="font-display-lg text-base sm:text-xl md:text-3xl italic leading-snug text-primary hover:opacity-80 mt-1 md:mt-2">
                                 <a href="Home nest organization product/product.html?id=table_mat">প্রিমিয়াম জুট টেবিল
                                     ম্যাট</a></h2>
-                            <p class="font-body-md text-sm md:text-base text-on-surface-variant mt-3 leading-relaxed">অর্গানিক জুট
+                            <p class="font-body-md text-[11px] sm:text-xs md:text-base text-on-surface-variant mt-1.5 md:mt-3 leading-relaxed line-clamp-3 md:line-clamp-none">অর্গানিক জুট
                                 এবং উচ্চ মানের সুতা দিয়ে তৈরি আকর্ষণীয় টেবিল ম্যাট যা ডাইনিং স্পেসে আনবে প্রাকৃতিক
                                 সৌন্দর্য।</p>
                         </div>
                         <div class="space-y-3 pt-3 border-t border-outline-variant/20">
-                            <div class="font-headline-sm text-2xl font-semibold text-primary">৳৩৫০</div>
+                            <div class="font-headline-sm text-base sm:text-xl md:text-2xl font-semibold text-primary">৳৩৫০</div>
                             <div class="flex gap-3">
                                 <button onclick="buyNow('table_mat')"
-                                    class="flex-1 px-5 py-3 bg-primary text-on-primary rounded-full font-label-caps text-xs tracking-wider hover:bg-secondary transition-all duration-300 active:scale-95 text-center">Buy
+                                    class="flex-1 px-2.5 sm:px-4 md:px-5 py-2 md:py-3 bg-primary text-on-primary rounded-full font-label-caps text-[9px] sm:text-[10px] md:text-xs tracking-wider hover:bg-secondary transition-all duration-300 active:scale-95 text-center">Buy
                                     Now</button>
                                 <button onclick="addToCart('table_mat')"
-                                    class="flex-1 px-5 py-3 border border-primary text-primary rounded-full font-label-caps text-xs tracking-wider hover:bg-primary hover:text-on-primary transition-all duration-300 active:scale-95 text-center">Add
+                                    class="flex-1 px-2.5 sm:px-4 md:px-5 py-2 md:py-3 border border-primary text-primary rounded-full font-label-caps text-[9px] sm:text-[10px] md:text-xs tracking-wider hover:bg-primary hover:text-on-primary transition-all duration-300 active:scale-95 text-center">Add
                                     to Cart</button>
                             </div>
                         </div>
@@ -292,34 +292,34 @@
 
                 <!-- Card 2: Candle Stand -->
                 <article
-                    class="w-full flex flex-col md:flex-row gap-6 md:gap-8"
+                    class="w-full flex flex-row items-center md:items-stretch gap-2.5 sm:gap-5 md:gap-8"
                     id="block-candle_stand">
                     <div
-                        class="relative w-full md:w-[54%] aspect-[4/3] md:aspect-auto md:min-h-[460px] bg-transparent flex-shrink-0">
+                        class="relative w-[45%] md:w-[54%] min-h-[165px] sm:min-h-[260px] md:min-h-[460px] bg-transparent flex-shrink-0">
                         <iframe class="w-full h-full border-0 block bg-transparent" allowtransparency="true"
                             src="studio3d/index.html?product=candle-holder&amp;solo=1"
                             title="ক্রিস্টাল মোমবাতি স্ট্যান্ড 3D" loading="lazy"></iframe>
                     </div>
-                    <div class="w-full md:w-[46%] bg-surface border border-outline-variant/40 rounded-2xl shadow-md hover:shadow-xl transition-shadow duration-300 p-8 md:p-10 flex flex-col justify-between gap-6 self-center">
+                    <div class="w-[55%] md:w-[46%] bg-surface border border-outline-variant/40 rounded-xl md:rounded-2xl shadow-md hover:shadow-xl transition-shadow duration-300 p-2.5 sm:p-5 md:p-10 flex flex-col justify-between gap-2 sm:gap-4 md:gap-6 self-center">
                         <div>
                             <span class="font-label-caps text-[10px] tracking-widest text-secondary uppercase">HOME
                                 DECOR</span>
                             <h2
-                                class="font-display-lg text-2xl md:text-3xl italic leading-snug text-primary hover:opacity-80 mt-2">
+                                class="font-display-lg text-base sm:text-xl md:text-3xl italic leading-snug text-primary hover:opacity-80 mt-1 md:mt-2">
                                 <a href="Home nest organization product/product.html?id=candle_stand">ক্রিস্টাল মোমবাতি
                                     স্ট্যান্ড</a></h2>
-                            <p class="font-body-md text-sm md:text-base text-on-surface-variant mt-3 leading-relaxed">আলোর চমৎকার
+                            <p class="font-body-md text-[11px] sm:text-xs md:text-base text-on-surface-variant mt-1.5 md:mt-3 leading-relaxed line-clamp-3 md:line-clamp-none">আলোর চমৎকার
                                 প্রতিফলন তৈরি করতে ডিজাইন করা ক্রিস্টাল মোমবাতি স্ট্যান্ড যা লিভিং রুমে আনবে অভিজাত আবহ।
                             </p>
                         </div>
                         <div class="space-y-3 pt-3 border-t border-outline-variant/20">
-                            <div class="font-headline-sm text-2xl font-semibold text-primary">৳১,২০০</div>
+                            <div class="font-headline-sm text-base sm:text-xl md:text-2xl font-semibold text-primary">৳১,২০০</div>
                             <div class="flex gap-3">
                                 <button onclick="buyNow('candle_stand')"
-                                    class="flex-1 px-5 py-3 bg-primary text-on-primary rounded-full font-label-caps text-xs tracking-wider hover:bg-secondary transition-all duration-300 active:scale-95 text-center">Buy
+                                    class="flex-1 px-2.5 sm:px-4 md:px-5 py-2 md:py-3 bg-primary text-on-primary rounded-full font-label-caps text-[9px] sm:text-[10px] md:text-xs tracking-wider hover:bg-secondary transition-all duration-300 active:scale-95 text-center">Buy
                                     Now</button>
                                 <button onclick="addToCart('candle_stand')"
-                                    class="flex-1 px-5 py-3 border border-primary text-primary rounded-full font-label-caps text-xs tracking-wider hover:bg-primary hover:text-on-primary transition-all duration-300 active:scale-95 text-center">Add
+                                    class="flex-1 px-2.5 sm:px-4 md:px-5 py-2 md:py-3 border border-primary text-primary rounded-full font-label-caps text-[9px] sm:text-[10px] md:text-xs tracking-wider hover:bg-primary hover:text-on-primary transition-all duration-300 active:scale-95 text-center">Add
                                     to Cart</button>
                             </div>
                         </div>
@@ -328,34 +328,34 @@
 
                 <!-- Card 3: Tissue Box -->
                 <article
-                    class="w-full flex flex-col md:flex-row gap-6 md:gap-8"
+                    class="w-full flex flex-row items-center md:items-stretch gap-2.5 sm:gap-5 md:gap-8"
                     id="block-tissue_box">
                     <div
-                        class="relative w-full md:w-[54%] aspect-[4/3] md:aspect-auto md:min-h-[460px] bg-transparent flex-shrink-0">
+                        class="relative w-[45%] md:w-[54%] min-h-[165px] sm:min-h-[260px] md:min-h-[460px] bg-transparent flex-shrink-0">
                         <iframe class="w-full h-full border-0 block bg-transparent" allowtransparency="true"
                             src="studio3d/index.html?product=tissue-box&amp;solo=1" title="লাক্সারি টিস্যু বক্স 3D"
                             loading="lazy"></iframe>
                     </div>
-                    <div class="w-full md:w-[46%] bg-surface border border-outline-variant/40 rounded-2xl shadow-md hover:shadow-xl transition-shadow duration-300 p-8 md:p-10 flex flex-col justify-between gap-6 self-center">
+                    <div class="w-[55%] md:w-[46%] bg-surface border border-outline-variant/40 rounded-xl md:rounded-2xl shadow-md hover:shadow-xl transition-shadow duration-300 p-2.5 sm:p-5 md:p-10 flex flex-col justify-between gap-2 sm:gap-4 md:gap-6 self-center">
                         <div>
                             <span class="font-label-caps text-[10px] tracking-widest text-secondary uppercase">LIVING
                                 ROOM ORGANIZER</span>
                             <h2
-                                class="font-display-lg text-2xl md:text-3xl italic leading-snug text-primary hover:opacity-80 mt-2">
+                                class="font-display-lg text-base sm:text-xl md:text-3xl italic leading-snug text-primary hover:opacity-80 mt-1 md:mt-2">
                                 <a href="Home nest organization product/product.html?id=tissue_box">লাক্সারি টিস্যু
                                     বক্স</a></h2>
-                            <p class="font-body-md text-sm md:text-base text-on-surface-variant mt-3 leading-relaxed">মসৃণ ও আধুনিক
+                            <p class="font-body-md text-[11px] sm:text-xs md:text-base text-on-surface-variant mt-1.5 md:mt-3 leading-relaxed line-clamp-3 md:line-clamp-none">মসৃণ ও আধুনিক
                                 ডিজাইনের লাক্সারি টিস্যু বক্স যা দৈনন্দিন ব্যবহারের পাশাপাশি ঘরের সৌন্দর্য বাড়িয়ে তোলে।
                             </p>
                         </div>
                         <div class="space-y-3 pt-3 border-t border-outline-variant/20">
-                            <div class="font-headline-sm text-2xl font-semibold text-primary">৳৭৫০</div>
+                            <div class="font-headline-sm text-base sm:text-xl md:text-2xl font-semibold text-primary">৳৭৫০</div>
                             <div class="flex gap-3">
                                 <button onclick="buyNow('tissue_box')"
-                                    class="flex-1 px-5 py-3 bg-primary text-on-primary rounded-full font-label-caps text-xs tracking-wider hover:bg-secondary transition-all duration-300 active:scale-95 text-center">Buy
+                                    class="flex-1 px-2.5 sm:px-4 md:px-5 py-2 md:py-3 bg-primary text-on-primary rounded-full font-label-caps text-[9px] sm:text-[10px] md:text-xs tracking-wider hover:bg-secondary transition-all duration-300 active:scale-95 text-center">Buy
                                     Now</button>
                                 <button onclick="addToCart('tissue_box')"
-                                    class="flex-1 px-5 py-3 border border-primary text-primary rounded-full font-label-caps text-xs tracking-wider hover:bg-primary hover:text-on-primary transition-all duration-300 active:scale-95 text-center">Add
+                                    class="flex-1 px-2.5 sm:px-4 md:px-5 py-2 md:py-3 border border-primary text-primary rounded-full font-label-caps text-[9px] sm:text-[10px] md:text-xs tracking-wider hover:bg-primary hover:text-on-primary transition-all duration-300 active:scale-95 text-center">Add
                                     to Cart</button>
                             </div>
                         </div>
@@ -364,34 +364,34 @@
 
                 <!-- Card 4: Cosmetic Box -->
                 <article
-                    class="w-full flex flex-col md:flex-row gap-6 md:gap-8"
+                    class="w-full flex flex-row items-center md:items-stretch gap-2.5 sm:gap-5 md:gap-8"
                     id="block-cosmetic_box">
                     <div
-                        class="relative w-full md:w-[54%] aspect-[4/3] md:aspect-auto md:min-h-[460px] bg-transparent flex-shrink-0">
+                        class="relative w-[45%] md:w-[54%] min-h-[165px] sm:min-h-[260px] md:min-h-[460px] bg-transparent flex-shrink-0">
                         <iframe class="w-full h-full border-0 block bg-transparent" allowtransparency="true"
                             src="studio3d/index.html?product=storage-tray&amp;solo=1" title="কসমেটিকস স্টোরেজ বক্স 3D"
                             loading="lazy"></iframe>
                     </div>
-                    <div class="w-full md:w-[46%] bg-surface border border-outline-variant/40 rounded-2xl shadow-md hover:shadow-xl transition-shadow duration-300 p-8 md:p-10 flex flex-col justify-between gap-6 self-center">
+                    <div class="w-[55%] md:w-[46%] bg-surface border border-outline-variant/40 rounded-xl md:rounded-2xl shadow-md hover:shadow-xl transition-shadow duration-300 p-2.5 sm:p-5 md:p-10 flex flex-col justify-between gap-2 sm:gap-4 md:gap-6 self-center">
                         <div>
                             <span class="font-label-caps text-[10px] tracking-widest text-secondary uppercase">PERSONAL
                                 CARE STORAGE</span>
                             <h2
-                                class="font-display-lg text-2xl md:text-3xl italic leading-snug text-primary hover:opacity-80 mt-2">
+                                class="font-display-lg text-base sm:text-xl md:text-3xl italic leading-snug text-primary hover:opacity-80 mt-1 md:mt-2">
                                 <a href="Home nest organization product/product.html?id=cosmetic_box">কসমেটিকস স্টোরেজ
                                     বক্স</a></h2>
-                            <p class="font-body-md text-sm md:text-base text-on-surface-variant mt-3 leading-relaxed">সব কসমেটিকস
+                            <p class="font-body-md text-[11px] sm:text-xs md:text-base text-on-surface-variant mt-1.5 md:mt-3 leading-relaxed line-clamp-3 md:line-clamp-none">সব কসমেটিকস
                                 সুন্দরভাবে গুছিয়ে রাখার চমৎকার সমাধান, প্রিমিয়াম ক্রিস্টাল-ক্লিয়ার ও নান্দনিক ফিনিশিং।
                             </p>
                         </div>
                         <div class="space-y-3 pt-3 border-t border-outline-variant/20">
-                            <div class="font-headline-sm text-2xl font-semibold text-primary">৳১,১৫০</div>
+                            <div class="font-headline-sm text-base sm:text-xl md:text-2xl font-semibold text-primary">৳১,১৫০</div>
                             <div class="flex gap-3">
                                 <button onclick="buyNow('cosmetic_box')"
-                                    class="flex-1 px-5 py-3 bg-primary text-on-primary rounded-full font-label-caps text-xs tracking-wider hover:bg-secondary transition-all duration-300 active:scale-95 text-center">Buy
+                                    class="flex-1 px-2.5 sm:px-4 md:px-5 py-2 md:py-3 bg-primary text-on-primary rounded-full font-label-caps text-[9px] sm:text-[10px] md:text-xs tracking-wider hover:bg-secondary transition-all duration-300 active:scale-95 text-center">Buy
                                     Now</button>
                                 <button onclick="addToCart('cosmetic_box')"
-                                    class="flex-1 px-5 py-3 border border-primary text-primary rounded-full font-label-caps text-xs tracking-wider hover:bg-primary hover:text-on-primary transition-all duration-300 active:scale-95 text-center">Add
+                                    class="flex-1 px-2.5 sm:px-4 md:px-5 py-2 md:py-3 border border-primary text-primary rounded-full font-label-caps text-[9px] sm:text-[10px] md:text-xs tracking-wider hover:bg-primary hover:text-on-primary transition-all duration-300 active:scale-95 text-center">Add
                                     to Cart</button>
                             </div>
                         </div>
@@ -400,33 +400,33 @@
 
                 <!-- Card 5: Hanging Tub -->
                 <article
-                    class="w-full flex flex-col md:flex-row gap-6 md:gap-8"
+                    class="w-full flex flex-row items-center md:items-stretch gap-2.5 sm:gap-5 md:gap-8"
                     id="block-hanging_tub">
                     <div
-                        class="relative w-full md:w-[54%] aspect-[4/3] md:aspect-auto md:min-h-[460px] bg-transparent flex-shrink-0">
+                        class="relative w-[45%] md:w-[54%] min-h-[165px] sm:min-h-[260px] md:min-h-[460px] bg-transparent flex-shrink-0">
                         <iframe class="w-full h-full border-0 block bg-transparent" allowtransparency="true"
                             src="studio3d/index.html?product=wall-vase&amp;solo=1"
                             title="ওয়াল হ্যাঙ্গিং ফ্লাওয়ার টব 3D" loading="lazy"></iframe>
                     </div>
-                    <div class="w-full md:w-[46%] bg-surface border border-outline-variant/40 rounded-2xl shadow-md hover:shadow-xl transition-shadow duration-300 p-8 md:p-10 flex flex-col justify-between gap-6 self-center">
+                    <div class="w-[55%] md:w-[46%] bg-surface border border-outline-variant/40 rounded-xl md:rounded-2xl shadow-md hover:shadow-xl transition-shadow duration-300 p-2.5 sm:p-5 md:p-10 flex flex-col justify-between gap-2 sm:gap-4 md:gap-6 self-center">
                         <div>
                             <span class="font-label-caps text-[10px] tracking-widest text-secondary uppercase">WALL
                                 DECOR &amp; PLANTS</span>
                             <h2
-                                class="font-display-lg text-2xl md:text-3xl italic leading-snug text-primary hover:opacity-80 mt-2">
+                                class="font-display-lg text-base sm:text-xl md:text-3xl italic leading-snug text-primary hover:opacity-80 mt-1 md:mt-2">
                                 <a href="Home nest organization product/product.html?id=hanging_tub">ওয়াল হ্যাঙ্গিং
                                     ফ্লাওয়ার টব</a></h2>
-                            <p class="font-body-md text-sm md:text-base text-on-surface-variant mt-3 leading-relaxed">অল্প জায়গায়
+                            <p class="font-body-md text-[11px] sm:text-xs md:text-base text-on-surface-variant mt-1.5 md:mt-3 leading-relaxed line-clamp-3 md:line-clamp-none">অল্প জায়গায়
                                 দেয়ালে টাঙানোর উপযোগী ফ্লাওয়ার টব যা আপনার ঘরকে সতেজ ও শৈল্পিক ডিজাইনে সাজিয়ে তুলবে।</p>
                         </div>
                         <div class="space-y-3 pt-3 border-t border-outline-variant/20">
-                            <div class="font-headline-sm text-2xl font-semibold text-primary">৳২৮০</div>
+                            <div class="font-headline-sm text-base sm:text-xl md:text-2xl font-semibold text-primary">৳২৮০</div>
                             <div class="flex gap-3">
                                 <button onclick="buyNow('hanging_tub')"
-                                    class="flex-1 px-5 py-3 bg-primary text-on-primary rounded-full font-label-caps text-xs tracking-wider hover:bg-secondary transition-all duration-300 active:scale-95 text-center">Buy
+                                    class="flex-1 px-2.5 sm:px-4 md:px-5 py-2 md:py-3 bg-primary text-on-primary rounded-full font-label-caps text-[9px] sm:text-[10px] md:text-xs tracking-wider hover:bg-secondary transition-all duration-300 active:scale-95 text-center">Buy
                                     Now</button>
                                 <button onclick="addToCart('hanging_tub')"
-                                    class="flex-1 px-5 py-3 border border-primary text-primary rounded-full font-label-caps text-xs tracking-wider hover:bg-primary hover:text-on-primary transition-all duration-300 active:scale-95 text-center">Add
+                                    class="flex-1 px-2.5 sm:px-4 md:px-5 py-2 md:py-3 border border-primary text-primary rounded-full font-label-caps text-[9px] sm:text-[10px] md:text-xs tracking-wider hover:bg-primary hover:text-on-primary transition-all duration-300 active:scale-95 text-center">Add
                                     to Cart</button>
                             </div>
                         </div>
