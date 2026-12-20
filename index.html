@@ -1,13 +1,17 @@
 <!DOCTYPE html>
 <html class="scroll-smooth" lang="en">
+
 <head>
     <meta charset="utf-8">
     <meta content="width=device-width, initial-scale=1.0" name="viewport">
     <title>Home Nest Organization | Curated Luxury</title>
     <link href="https://fonts.googleapis.com" rel="preconnect">
     <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,600;1,700&display=swap"
+        rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+        rel="stylesheet">
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <script id="tailwind-config">
         tailwind.config = {
@@ -88,14 +92,14 @@
                         "headline-md": ["Playfair Display"]
                     },
                     "fontSize": {
-                        "label-md": ["14px", {"lineHeight": "1.4", "fontWeight": "500"}],
-                        "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "600"}],
-                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
-                        "headline-sm": ["24px", {"lineHeight": "1.4", "fontWeight": "400"}],
-                        "display-lg": ["64px", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "400"}],
-                        "body-lg": ["18px", {"lineHeight": "1.6", "letterSpacing": "0.01em", "fontWeight": "400"}],
-                        "display-lg-mobile": ["40px", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "400"}],
-                        "headline-md": ["32px", {"lineHeight": "1.3", "fontWeight": "400"}]
+                        "label-md": ["14px", { "lineHeight": "1.4", "fontWeight": "500" }],
+                        "label-caps": ["12px", { "lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "headline-sm": ["24px", { "lineHeight": "1.4", "fontWeight": "400" }],
+                        "display-lg": ["64px", { "lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "400" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "letterSpacing": "0.01em", "fontWeight": "400" }],
+                        "display-lg-mobile": ["40px", { "lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "400" }],
+                        "headline-md": ["32px", { "lineHeight": "1.3", "fontWeight": "400" }]
                     }
                 },
             },
@@ -105,643 +109,614 @@
         .material-symbols-outlined {
             font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 24;
         }
-        .carousel-container {
-            perspective: 1500px;
-        }
-        .product-item {
-            transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
-            transform-style: preserve-3d;
-        }
-        .product-item.active {
-            transform: translateZ(100px) scale(1.2);
-            z-index: 50;
-            opacity: 1;
-        }
-        .product-item.prev-1 { transform: translateX(-120%) translateZ(-200px) scale(0.8); z-index: 30; opacity: 0.6; }
-        .product-item.prev-2 { transform: translateX(-200%) translateZ(-400px) scale(0.6); z-index: 10; opacity: 0.3; }
-        .product-item.next-1 { transform: translateX(120%) translateZ(-200px) scale(0.8); z-index: 30; opacity: 0.6; }
-        .product-item.next-2 { transform: translateX(200%) translateZ(-400px) scale(0.6); z-index: 10; opacity: 0.3; }
 
-        /* Mobile: side items peek in from edges so users know more products exist */
-        @media (max-width: 767px) {
-            .carousel-container { perspective: 800px; overflow: visible; }
-            .product-item.active  { transform: translateZ(40px) scale(1.05); }
-            .product-item.prev-1  { transform: translateX(-65%) translateZ(-80px) scale(0.82); z-index: 30; opacity: 0.75; }
-            .product-item.prev-2  { transform: translateX(-130%) translateZ(-160px) scale(0.65); z-index: 10; opacity: 0.35; }
-            .product-item.next-1  { transform: translateX(65%) translateZ(-80px) scale(0.82); z-index: 30; opacity: 0.75; }
-            .product-item.next-2  { transform: translateX(130%) translateZ(-160px) scale(0.65); z-index: 10; opacity: 0.35; }
-        }
-        
-        .hide-scrollbar::-webkit-scrollbar { display: none; }
-        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-
-        .aura-blur {
-            filter: blur(80px);
-            opacity: 0.4;
-            transform: scale(1.5);
-            transition: opacity 1.5s ease;
-        }
         /* Notification style */
         .toast-notification {
             transform: translateY(100px);
             opacity: 0;
             transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
+
         .toast-notification.show {
             transform: translateY(0);
             opacity: 1;
         }
     </style>
 </head>
-<body class="bg-surface text-on-surface selection:bg-primary selection:text-on-primary antialiased">
 
-<!-- TopNavBar -->
-<nav class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-xl border-b border-outline-variant/30 transition-transform duration-300">
-    <div class="flex items-center w-full px-margin-mobile md:px-[40px] py-2 md:py-2.5">
-        <a href="index.html" class="text-headline-md font-headline-md tracking-tighter text-primary flex-shrink-0">
-            <div class="hn-3d-logo h-12 w-12 md:h-14 md:w-14" data-logo-base="logo3d/hn" aria-label="Home Nest Organization"></div>
-        </a>
-        <div class="hidden md:flex items-center gap-gutter flex-1 justify-center">
-            <a class="font-label-caps text-label-caps text-primary border-b-2 border-primary pb-1 transition-all duration-300" href="#shop">Shop</a>
-            <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors duration-300" href="#showcase">Showcase</a>
-            <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors duration-300" href="#newsletter">Newsletter</a>
-        </div>
-        <div class="flex items-center gap-6 ml-auto flex-shrink-0">
-            <a href="Home nest organization BUY/code.html" class="text-primary hover:scale-110 transition-transform relative inline-flex items-center justify-center" aria-label="View Cart">
-                <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M6 7h12l1 13H5L6 7z"/>
-                    <path d="M9 7V5a3 3 0 0 1 6 0v2"/>
-                </svg>
-                <span class="absolute -top-1 -right-1 bg-primary text-on-primary text-[9px] w-5 h-5 rounded-full flex items-center justify-center font-bold scale-90" id="cart-count">0</span>
+<body class="text-on-surface selection:bg-primary selection:text-on-primary antialiased" style="background-color:#DCE6DA;">
+
+    <!-- TopNavBar -->
+    <nav
+        class="fixed top-0 w-full z-50 bg-surface/90 backdrop-blur-xl border-b border-outline-variant/30 transition-transform duration-300">
+        <div class="flex items-center w-full px-margin-mobile md:px-[40px] py-2 md:py-2.5">
+            <a href="index.html" class="text-headline-md font-headline-md tracking-tighter text-primary flex-shrink-0">
+                <div class="hn-3d-logo h-12 w-12 md:h-14 md:w-14" data-logo-base="logo3d/hn"
+                    aria-label="Home Nest Organization"></div>
             </a>
-            <!-- Hamburger Button (mobile only) -->
-            <button id="mobile-menu-btn" class="md:hidden flex flex-col justify-center items-center w-8 h-8 gap-[5px] focus:outline-none" aria-label="Open menu">
-                <span class="hamburger-bar block w-6 h-[2px] bg-primary transition-all duration-300 origin-center"></span>
-                <span class="hamburger-bar block w-6 h-[2px] bg-primary transition-all duration-300 origin-center"></span>
-                <span class="hamburger-bar block w-6 h-[2px] bg-primary transition-all duration-300 origin-center"></span>
-            </button>
+            <div class="hidden md:flex items-center gap-gutter flex-1 justify-center">
+                <a class="font-label-caps text-label-caps text-primary border-b-2 border-primary pb-1 transition-all duration-300"
+                    href="#shop">Shop</a>
+                <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors duration-300"
+                    href="#showcase">Showcase</a>
+                <a class="font-label-caps text-label-caps text-on-surface-variant hover:text-primary transition-colors duration-300"
+                    href="#newsletter">Newsletter</a>
+            </div>
+            <div class="flex items-center gap-6 ml-auto flex-shrink-0">
+                <a href="Home nest organization BUY/code.html"
+                    class="text-primary hover:scale-110 transition-transform relative inline-flex items-center justify-center"
+                    aria-label="View Cart">
+                    <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M6 7h12l1 13H5L6 7z" />
+                        <path d="M9 7V5a3 3 0 0 1 6 0v2" />
+                    </svg>
+                    <span
+                        class="absolute -top-1 -right-1 bg-primary text-on-primary text-[9px] w-5 h-5 rounded-full flex items-center justify-center font-bold scale-90"
+                        id="cart-count">0</span>
+                </a>
+                <!-- Hamburger Button (mobile only) -->
+                <button id="mobile-menu-btn"
+                    class="md:hidden flex flex-col justify-center items-center w-8 h-8 gap-[5px] focus:outline-none"
+                    aria-label="Open menu">
+                    <span
+                        class="hamburger-bar block w-6 h-[2px] bg-primary transition-all duration-300 origin-center"></span>
+                    <span
+                        class="hamburger-bar block w-6 h-[2px] bg-primary transition-all duration-300 origin-center"></span>
+                    <span
+                        class="hamburger-bar block w-6 h-[2px] bg-primary transition-all duration-300 origin-center"></span>
+                </button>
+            </div>
         </div>
+    </nav>
+
+    <!-- Mobile Menu Overlay -->
+    <div id="mobile-menu" style="opacity:0;pointer-events:none;"
+        class="fixed inset-0 z-40 bg-white/97 backdrop-blur-2xl flex flex-col items-center justify-center gap-10 transition-all duration-500">
+        <a class="font-headline-md text-[28px] italic text-primary hover:opacity-60 transition-opacity duration-300"
+            href="#shop" onclick="closeMobileMenu()">Shop</a>
+        <a class="font-headline-md text-[28px] italic text-on-surface-variant hover:text-primary transition-colors duration-300"
+            href="#showcase" onclick="closeMobileMenu()">Showcase</a>
+        <a class="font-headline-md text-[28px] italic text-on-surface-variant hover:text-primary transition-colors duration-300"
+            href="#newsletter" onclick="closeMobileMenu()">Newsletter</a>
+        <div class="mt-4 border-t border-gray-300 w-20"></div>
+        <a href="Home nest organization BUY/code.html"
+            class="font-label-caps text-label-caps tracking-widest text-secondary hover:text-primary transition-colors uppercase text-sm">View
+            Cart</a>
     </div>
-</nav>
 
-<!-- Mobile Menu Overlay -->
-<div id="mobile-menu" style="opacity:0;pointer-events:none;" class="fixed inset-0 z-40 bg-white/97 backdrop-blur-2xl flex flex-col items-center justify-center gap-10 transition-all duration-500">
-    <a class="font-headline-md text-[28px] italic text-primary hover:opacity-60 transition-opacity duration-300" href="#shop" onclick="closeMobileMenu()">Shop</a>
-    <a class="font-headline-md text-[28px] italic text-on-surface-variant hover:text-primary transition-colors duration-300" href="#showcase" onclick="closeMobileMenu()">Showcase</a>
-    <a class="font-headline-md text-[28px] italic text-on-surface-variant hover:text-primary transition-colors duration-300" href="#newsletter" onclick="closeMobileMenu()">Newsletter</a>
-    <div class="mt-4 border-t border-gray-300 w-20"></div>
-    <a href="Home nest organization BUY/code.html" class="font-label-caps text-label-caps tracking-widest text-secondary hover:text-primary transition-colors uppercase text-sm">View Cart</a>
-</div>
+    <main class="pt-16">
+        <!-- Hero Section: Full-width Interactive 3D Product Studio + Seamless Smoky Left Overlay -->
+        <section id="shop"
+            class="relative w-full md:h-[640px] bg-[#f4f6fa] overflow-hidden border-b border-outline-variant/20 flex flex-col md:block">
+            <!-- Full-Width Live 3D Studio Stage (Right-shifted product + moving background across entire hero) -->
+            <div class="relative w-full h-[420px] sm:h-[460px] md:h-full md:absolute md:inset-0 order-2 md:order-none">
+                <iframe src="studio3d/index.html?hero=1" title="Home Nest 3D Product Studio"
+                    class="w-full h-full border-0 block" loading="eager"></iframe>
+            </div>
 
-<main class="pt-16">
-    <!-- Hero Section: Full-width Interactive 3D Product Studio + Seamless Smoky Left Overlay -->
-    <section id="shop" class="relative w-full md:h-[640px] bg-[#f4f6fa] overflow-hidden border-b border-outline-variant/20 flex flex-col md:block">
-        <!-- Full-Width Live 3D Studio Stage (Right-shifted product + moving background across entire hero) -->
-        <div class="relative w-full h-[420px] sm:h-[460px] md:h-full md:absolute md:inset-0 order-2 md:order-none">
-            <iframe src="studio3d/index.html?hero=1" title="Home Nest 3D Product Studio" class="w-full h-full border-0 block" loading="eager"></iframe>
-        </div>
+            <!-- Seamless Translucent Smoky Dark Veil (No hard seam; lets moving background subtly show through) -->
+            <div aria-hidden="true" class="pointer-events-none hidden md:block absolute inset-y-0 left-0 w-[72%] z-[5]"
+                style="background: linear-gradient(90deg, rgba(12,12,15,0.80) 0%, rgba(12,12,15,0.62) 34%, rgba(12,12,15,0.28) 62%, rgba(12,12,15,0) 100%);">
+            </div>
 
-        <!-- Seamless Translucent Smoky Dark Veil (No hard seam; lets moving background subtly show through) -->
-        <div aria-hidden="true" class="pointer-events-none hidden md:block absolute inset-y-0 left-0 w-[72%] z-[5]" style="background: linear-gradient(90deg, rgba(12,12,15,0.80) 0%, rgba(12,12,15,0.62) 34%, rgba(12,12,15,0.28) 62%, rgba(12,12,15,0) 100%);"></div>
+            <!-- Left Half: Larger Champagne-Gold Home Nest text + White Bengali intro + 5 product list -->
+            <div
+                class="relative md:absolute md:inset-y-0 md:left-0 z-10 w-full md:w-[48%] flex flex-col justify-center px-6 sm:px-10 md:pl-14 md:pr-6 pt-8 pb-8 md:py-10 bg-gradient-to-b from-[#0e0e11]/95 via-[#0e0e11]/85 to-[#0e0e11]/70 md:bg-none pointer-events-none order-1 md:order-none">
+                <div class="max-w-lg">
+                    <div class="flex items-center gap-6 mb-5">
+                        <h1
+                            class="font-display-lg italic font-semibold text-4xl sm:text-5xl md:text-[58px] tracking-tight leading-none text-transparent bg-clip-text bg-gradient-to-b from-[#f6d5a4] via-[#e2a86c] to-[#c4834b]">
+                            Home Nest
+                        </h1>
+                        <span aria-hidden="true"
+                            class="hidden sm:block h-[1px] w-14 bg-gradient-to-r from-[#e2a86c]/70 to-transparent"></span>
+                    </div>
+                    <p class="text-[13px] sm:text-[14px] leading-[1.9] text-[#ebe6dc]/90 font-normal"
+                        style="font-family: 'Noto Serif Bengali', serif;">
+                        আপনার ঘরকে করে তুলুন আরও পরিপাটি, উষ্ণ এবং নান্দনিক। হোম নেস্ট অর্গানাইজেশন নিয়ে এসেছে আধুনিক
+                        জীবনযাপনের সাথে মানানসই প্রিমিয়াম মানের হোম ডেকোর ও স্টোরেজ সলিউশন। প্রতিটি পণ্য নিখুঁত
+                        কারুকার্য ও টেকসই উপাদানে তৈরি, যা আপনার ডাইনিং, লিভিং রুম কিংবা ড্রেসিং টেবিলকে দেবে এক অনন্য
+                        শৈল্পিক রূপ। অগোছালো ঘরকে সুন্দরভাবে গুছিয়ে রাখতে আমাদের প্রতিটি কালেকশন হতে পারে আপনার বিশ্বস্ত
+                        সঙ্গী।
+                    </p>
+                    <div class="mt-6 pt-5 border-t border-white/15 pointer-events-auto"
+                        style="font-family: 'Noto Serif Bengali', serif;">
+                        <p class="text-[15px] sm:text-[16px] font-medium text-[#e0a670] tracking-wide mb-2.5">আমাদের
+                            কালেকশন সমূহ</p>
+                        <ol class="divide-y divide-white/10 text-[13.5px] sm:text-[14.5px] font-normal text-[#f2ede4]">
+                            <li><a href="#block-table_mat"
+                                    class="py-2 flex items-center gap-3 hover:text-[#f0c08a] transition-colors"><span
+                                        class="text-[#dfa46c] font-medium w-5">১.</span><span>প্রিমিয়াম জুট টেবিল
+                                        ম্যাট</span></a></li>
+                            <li><a href="#block-candle_stand"
+                                    class="py-2 flex items-center gap-3 hover:text-[#f0c08a] transition-colors"><span
+                                        class="text-[#dfa46c] font-medium w-5">২.</span><span>ক্রিস্টাল মোমবাতি
+                                        স্ট্যান্ড</span></a></li>
+                            <li><a href="#block-tissue_box"
+                                    class="py-2 flex items-center gap-3 hover:text-[#f0c08a] transition-colors"><span
+                                        class="text-[#dfa46c] font-medium w-5">৩.</span><span>লাক্সারি টিস্যু
+                                        বক্স</span></a></li>
+                            <li><a href="#block-cosmetic_box"
+                                    class="py-2 flex items-center gap-3 hover:text-[#f0c08a] transition-colors"><span
+                                        class="text-[#dfa46c] font-medium w-5">৪.</span><span>কসমেটিকস স্টোরেজ
+                                        বক্স</span></a></li>
+                            <li><a href="#block-hanging_tub"
+                                    class="py-2 flex items-center gap-3 hover:text-[#f0c08a] transition-colors"><span
+                                        class="text-[#dfa46c] font-medium w-5">৫.</span><span>ওয়াল হ্যাঙ্গিং ফ্লাওয়ার
+                                        টব</span></a></li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-        <!-- Left Half: Larger Champagne-Gold Home Nest text + White Bengali intro + 5 product list -->
-        <div class="relative md:absolute md:inset-y-0 md:left-0 z-10 w-full md:w-[48%] flex flex-col justify-center px-6 sm:px-10 md:pl-14 md:pr-6 pt-8 pb-8 md:py-10 bg-gradient-to-b from-[#0e0e11]/95 via-[#0e0e11]/85 to-[#0e0e11]/70 md:bg-none pointer-events-none order-1 md:order-none">
-            <div class="max-w-xl space-y-4">
-                <h1 class="font-display-lg italic font-bold text-4xl sm:text-5xl md:text-6xl tracking-tight leading-none text-transparent bg-clip-text bg-gradient-to-r from-[#fff8ea] via-[#f0d08a] to-[#d6a94e] drop-shadow-[0_2px_14px_rgba(240,208,138,0.28)]">
-                    Home Nest
-                </h1>
-                <p class="font-body-md text-xs sm:text-sm leading-relaxed text-white/90 drop-shadow-sm">
-                    আপনার ঘরকে করে তুলুন আরও পরিপাটি, উষ্ণ এবং নান্দনিক। হোম নেস্ট অর্গানাইজেশন নিয়ে এসেছে আধুনিক জীবনযাপনের সাথে মানানসই প্রিমিয়াম মানের হোম ডেকোর ও স্টোরেজ সলিউশন। প্রতিটি পণ্য নিখুঁত কারুকার্য ও টেকসই উপাদানে তৈরি, যা আপনার ডাইনিং, লিভিং রুম কিংবা ড্রেসিং টেবিলকে দেবে এক অনন্য শৈল্পিক রূপ। অগোছালো ঘরকে সুন্দরভাবে গুছিয়ে রাখতে আমাদের প্রতিটি কালেকশন হতে পারে আপনার বিশ্বস্ত সঙ্গী।
+        <!-- Product Showcase Section -->
+        <section id="showcase" class="max-w-7xl mx-auto py-12 md:py-20 px-margin-mobile md:px-margin-desktop">
+            <div class="flex flex-col gap-10 md:gap-14">
+                <!-- Card 1: Table Mat -->
+                <article
+                    class="w-full flex flex-col md:flex-row gap-6 md:gap-8"
+                    id="block-table_mat">
+                    <div
+                        class="relative w-full md:w-[54%] aspect-[4/3] md:aspect-auto md:min-h-[460px] bg-transparent flex-shrink-0">
+                        <iframe class="w-full h-full border-0 block bg-transparent" allowtransparency="true"
+                            src="studio3d/index.html?product=placemat&amp;solo=1" title="প্রিমিয়াম জুট টেবিল ম্যাট 3D"
+                            loading="lazy"></iframe>
+                    </div>
+                    <div class="w-full md:w-[46%] bg-surface border border-outline-variant/40 rounded-2xl shadow-md hover:shadow-xl transition-shadow duration-300 p-8 md:p-10 flex flex-col justify-between gap-6 self-center">
+                        <div>
+                            <span class="font-label-caps text-[10px] tracking-widest text-secondary uppercase">DINING
+                                ACCESSORIES</span>
+                            <h2
+                                class="font-display-lg text-2xl md:text-3xl italic leading-snug text-primary hover:opacity-80 mt-2">
+                                <a href="Home nest organization product/product.html?id=table_mat">প্রিমিয়াম জুট টেবিল
+                                    ম্যাট</a></h2>
+                            <p class="font-body-md text-sm md:text-base text-on-surface-variant mt-3 leading-relaxed">অর্গানিক জুট
+                                এবং উচ্চ মানের সুতা দিয়ে তৈরি আকর্ষণীয় টেবিল ম্যাট যা ডাইনিং স্পেসে আনবে প্রাকৃতিক
+                                সৌন্দর্য।</p>
+                        </div>
+                        <div class="space-y-3 pt-3 border-t border-outline-variant/20">
+                            <div class="font-headline-sm text-2xl font-semibold text-primary">৳৩৫০</div>
+                            <div class="flex gap-3">
+                                <button onclick="buyNow('table_mat')"
+                                    class="flex-1 px-5 py-3 bg-primary text-on-primary rounded-full font-label-caps text-xs tracking-wider hover:bg-secondary transition-all duration-300 active:scale-95 text-center">Buy
+                                    Now</button>
+                                <button onclick="addToCart('table_mat')"
+                                    class="flex-1 px-5 py-3 border border-primary text-primary rounded-full font-label-caps text-xs tracking-wider hover:bg-primary hover:text-on-primary transition-all duration-300 active:scale-95 text-center">Add
+                                    to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 2: Candle Stand -->
+                <article
+                    class="w-full flex flex-col md:flex-row gap-6 md:gap-8"
+                    id="block-candle_stand">
+                    <div
+                        class="relative w-full md:w-[54%] aspect-[4/3] md:aspect-auto md:min-h-[460px] bg-transparent flex-shrink-0">
+                        <iframe class="w-full h-full border-0 block bg-transparent" allowtransparency="true"
+                            src="studio3d/index.html?product=candle-holder&amp;solo=1"
+                            title="ক্রিস্টাল মোমবাতি স্ট্যান্ড 3D" loading="lazy"></iframe>
+                    </div>
+                    <div class="w-full md:w-[46%] bg-surface border border-outline-variant/40 rounded-2xl shadow-md hover:shadow-xl transition-shadow duration-300 p-8 md:p-10 flex flex-col justify-between gap-6 self-center">
+                        <div>
+                            <span class="font-label-caps text-[10px] tracking-widest text-secondary uppercase">HOME
+                                DECOR</span>
+                            <h2
+                                class="font-display-lg text-2xl md:text-3xl italic leading-snug text-primary hover:opacity-80 mt-2">
+                                <a href="Home nest organization product/product.html?id=candle_stand">ক্রিস্টাল মোমবাতি
+                                    স্ট্যান্ড</a></h2>
+                            <p class="font-body-md text-sm md:text-base text-on-surface-variant mt-3 leading-relaxed">আলোর চমৎকার
+                                প্রতিফলন তৈরি করতে ডিজাইন করা ক্রিস্টাল মোমবাতি স্ট্যান্ড যা লিভিং রুমে আনবে অভিজাত আবহ।
+                            </p>
+                        </div>
+                        <div class="space-y-3 pt-3 border-t border-outline-variant/20">
+                            <div class="font-headline-sm text-2xl font-semibold text-primary">৳১,২০০</div>
+                            <div class="flex gap-3">
+                                <button onclick="buyNow('candle_stand')"
+                                    class="flex-1 px-5 py-3 bg-primary text-on-primary rounded-full font-label-caps text-xs tracking-wider hover:bg-secondary transition-all duration-300 active:scale-95 text-center">Buy
+                                    Now</button>
+                                <button onclick="addToCart('candle_stand')"
+                                    class="flex-1 px-5 py-3 border border-primary text-primary rounded-full font-label-caps text-xs tracking-wider hover:bg-primary hover:text-on-primary transition-all duration-300 active:scale-95 text-center">Add
+                                    to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 3: Tissue Box -->
+                <article
+                    class="w-full flex flex-col md:flex-row gap-6 md:gap-8"
+                    id="block-tissue_box">
+                    <div
+                        class="relative w-full md:w-[54%] aspect-[4/3] md:aspect-auto md:min-h-[460px] bg-transparent flex-shrink-0">
+                        <iframe class="w-full h-full border-0 block bg-transparent" allowtransparency="true"
+                            src="studio3d/index.html?product=tissue-box&amp;solo=1" title="লাক্সারি টিস্যু বক্স 3D"
+                            loading="lazy"></iframe>
+                    </div>
+                    <div class="w-full md:w-[46%] bg-surface border border-outline-variant/40 rounded-2xl shadow-md hover:shadow-xl transition-shadow duration-300 p-8 md:p-10 flex flex-col justify-between gap-6 self-center">
+                        <div>
+                            <span class="font-label-caps text-[10px] tracking-widest text-secondary uppercase">LIVING
+                                ROOM ORGANIZER</span>
+                            <h2
+                                class="font-display-lg text-2xl md:text-3xl italic leading-snug text-primary hover:opacity-80 mt-2">
+                                <a href="Home nest organization product/product.html?id=tissue_box">লাক্সারি টিস্যু
+                                    বক্স</a></h2>
+                            <p class="font-body-md text-sm md:text-base text-on-surface-variant mt-3 leading-relaxed">মসৃণ ও আধুনিক
+                                ডিজাইনের লাক্সারি টিস্যু বক্স যা দৈনন্দিন ব্যবহারের পাশাপাশি ঘরের সৌন্দর্য বাড়িয়ে তোলে।
+                            </p>
+                        </div>
+                        <div class="space-y-3 pt-3 border-t border-outline-variant/20">
+                            <div class="font-headline-sm text-2xl font-semibold text-primary">৳৭৫০</div>
+                            <div class="flex gap-3">
+                                <button onclick="buyNow('tissue_box')"
+                                    class="flex-1 px-5 py-3 bg-primary text-on-primary rounded-full font-label-caps text-xs tracking-wider hover:bg-secondary transition-all duration-300 active:scale-95 text-center">Buy
+                                    Now</button>
+                                <button onclick="addToCart('tissue_box')"
+                                    class="flex-1 px-5 py-3 border border-primary text-primary rounded-full font-label-caps text-xs tracking-wider hover:bg-primary hover:text-on-primary transition-all duration-300 active:scale-95 text-center">Add
+                                    to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 4: Cosmetic Box -->
+                <article
+                    class="w-full flex flex-col md:flex-row gap-6 md:gap-8"
+                    id="block-cosmetic_box">
+                    <div
+                        class="relative w-full md:w-[54%] aspect-[4/3] md:aspect-auto md:min-h-[460px] bg-transparent flex-shrink-0">
+                        <iframe class="w-full h-full border-0 block bg-transparent" allowtransparency="true"
+                            src="studio3d/index.html?product=storage-tray&amp;solo=1" title="কসমেটিকস স্টোরেজ বক্স 3D"
+                            loading="lazy"></iframe>
+                    </div>
+                    <div class="w-full md:w-[46%] bg-surface border border-outline-variant/40 rounded-2xl shadow-md hover:shadow-xl transition-shadow duration-300 p-8 md:p-10 flex flex-col justify-between gap-6 self-center">
+                        <div>
+                            <span class="font-label-caps text-[10px] tracking-widest text-secondary uppercase">PERSONAL
+                                CARE STORAGE</span>
+                            <h2
+                                class="font-display-lg text-2xl md:text-3xl italic leading-snug text-primary hover:opacity-80 mt-2">
+                                <a href="Home nest organization product/product.html?id=cosmetic_box">কসমেটিকস স্টোরেজ
+                                    বক্স</a></h2>
+                            <p class="font-body-md text-sm md:text-base text-on-surface-variant mt-3 leading-relaxed">সব কসমেটিকস
+                                সুন্দরভাবে গুছিয়ে রাখার চমৎকার সমাধান, প্রিমিয়াম ক্রিস্টাল-ক্লিয়ার ও নান্দনিক ফিনিশিং।
+                            </p>
+                        </div>
+                        <div class="space-y-3 pt-3 border-t border-outline-variant/20">
+                            <div class="font-headline-sm text-2xl font-semibold text-primary">৳১,১৫০</div>
+                            <div class="flex gap-3">
+                                <button onclick="buyNow('cosmetic_box')"
+                                    class="flex-1 px-5 py-3 bg-primary text-on-primary rounded-full font-label-caps text-xs tracking-wider hover:bg-secondary transition-all duration-300 active:scale-95 text-center">Buy
+                                    Now</button>
+                                <button onclick="addToCart('cosmetic_box')"
+                                    class="flex-1 px-5 py-3 border border-primary text-primary rounded-full font-label-caps text-xs tracking-wider hover:bg-primary hover:text-on-primary transition-all duration-300 active:scale-95 text-center">Add
+                                    to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 5: Hanging Tub -->
+                <article
+                    class="w-full flex flex-col md:flex-row gap-6 md:gap-8"
+                    id="block-hanging_tub">
+                    <div
+                        class="relative w-full md:w-[54%] aspect-[4/3] md:aspect-auto md:min-h-[460px] bg-transparent flex-shrink-0">
+                        <iframe class="w-full h-full border-0 block bg-transparent" allowtransparency="true"
+                            src="studio3d/index.html?product=wall-vase&amp;solo=1"
+                            title="ওয়াল হ্যাঙ্গিং ফ্লাওয়ার টব 3D" loading="lazy"></iframe>
+                    </div>
+                    <div class="w-full md:w-[46%] bg-surface border border-outline-variant/40 rounded-2xl shadow-md hover:shadow-xl transition-shadow duration-300 p-8 md:p-10 flex flex-col justify-between gap-6 self-center">
+                        <div>
+                            <span class="font-label-caps text-[10px] tracking-widest text-secondary uppercase">WALL
+                                DECOR &amp; PLANTS</span>
+                            <h2
+                                class="font-display-lg text-2xl md:text-3xl italic leading-snug text-primary hover:opacity-80 mt-2">
+                                <a href="Home nest organization product/product.html?id=hanging_tub">ওয়াল হ্যাঙ্গিং
+                                    ফ্লাওয়ার টব</a></h2>
+                            <p class="font-body-md text-sm md:text-base text-on-surface-variant mt-3 leading-relaxed">অল্প জায়গায়
+                                দেয়ালে টাঙানোর উপযোগী ফ্লাওয়ার টব যা আপনার ঘরকে সতেজ ও শৈল্পিক ডিজাইনে সাজিয়ে তুলবে।</p>
+                        </div>
+                        <div class="space-y-3 pt-3 border-t border-outline-variant/20">
+                            <div class="font-headline-sm text-2xl font-semibold text-primary">৳২৮০</div>
+                            <div class="flex gap-3">
+                                <button onclick="buyNow('hanging_tub')"
+                                    class="flex-1 px-5 py-3 bg-primary text-on-primary rounded-full font-label-caps text-xs tracking-wider hover:bg-secondary transition-all duration-300 active:scale-95 text-center">Buy
+                                    Now</button>
+                                <button onclick="addToCart('hanging_tub')"
+                                    class="flex-1 px-5 py-3 border border-primary text-primary rounded-full font-label-caps text-xs tracking-wider hover:bg-primary hover:text-on-primary transition-all duration-300 active:scale-95 text-center">Add
+                                    to Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Newsletter / Minimal Banner -->
+        <section id="newsletter" class="bg-surface-container py-24 text-center">
+            <div class="max-w-2xl mx-auto px-margin-mobile">
+                <h2 class="font-headline-md text-headline-md mb-6">Join the inner circle</h2>
+                <p class="font-body-md text-body-md mb-10 text-on-surface-variant">Receive exclusive access to seasonal
+                    launches, architectural curation and interior stories.</p>
+                <form onsubmit="handleSubscribe(event)"
+                    class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                    <input
+                        class="bg-transparent border-b border-primary text-primary font-label-caps text-label-caps py-2 w-full sm:w-80 focus:ring-0 focus:outline-none transition-all placeholder:text-on-surface-variant/50"
+                        placeholder="EMAIL ADDRESS" type="email" required>
+                    <button
+                        class="font-label-caps text-label-caps text-primary border-b-2 border-primary hover:text-on-surface-variant hover:border-on-surface-variant transition-all pb-1 active:scale-95"
+                        type="submit">SUBSCRIBE</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-surface w-full py-20 border-t border-outline-variant">
+        <div
+            class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+            <div class="col-span-1 mb-8 md:mb-0">
+                <div class="text-headline-sm font-headline-sm text-primary mb-4">
+                    <div class="hn-3d-logo h-24 w-24" data-logo-base="logo3d/hn" aria-label="Home Nest Organization">
+                    </div>
+                </div>
+                <p class="font-body-md text-body-md text-on-surface-variant pr-8 mt-4">
+                    Redefining home organization and curation. A sanctuary of exceptional design objects and neat
+                    configurations.
                 </p>
-                <div class="pt-1 pointer-events-auto">
-                    <p class="font-label-caps text-[10px] tracking-[0.18em] text-[#e8c987]/85 uppercase mb-2">আমাদের কালেকশন সমূহ</p>
-                    <ol class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-1 gap-1.5 text-xs sm:text-sm font-medium text-white/95">
-                        <li><a href="#block-table_mat" class="hover:text-[#e8c987] transition-colors inline-flex items-center gap-1.5"><span>১.</span> প্রিমিয়াম জুট টেবিল ম্যাট</a></li>
-                        <li><a href="#block-candle_stand" class="hover:text-[#e8c987] transition-colors inline-flex items-center gap-1.5"><span>২.</span> ক্রিস্টাল মোমবাতি স্ট্যান্ড</a></li>
-                        <li><a href="#block-tissue_box" class="hover:text-[#e8c987] transition-colors inline-flex items-center gap-1.5"><span>৩.</span> লাক্সারি টিস্যু বক্স</a></li>
-                        <li><a href="#block-cosmetic_box" class="hover:text-[#e8c987] transition-colors inline-flex items-center gap-1.5"><span>৪.</span> কসমেটিকস স্টোরেজ বক্স</a></li>
-                        <li><a href="#block-hanging_tub" class="hover:text-[#e8c987] transition-colors inline-flex items-center gap-1.5"><span>৫.</span> ওয়াল হ্যাঙ্গিং ফ্লাওয়ার টব</a></li>
-                    </ol>
-                </div>
+            </div>
+            <div class="mb-8 md:mb-0">
+                <h4 class="font-label-caps text-label-caps mb-6 text-primary font-bold">Discover</h4>
+                <ul class="space-y-4 font-body-md text-body-md text-on-surface-variant">
+                    <li><a class="hover:text-primary transition-colors font-semibold"
+                            href="https://shahed-tnvr769.vercel.app/" target="_blank">Owner Website</a></li>
+                </ul>
+            </div>
+            <div class="mb-8 md:mb-0">
+                <h4 class="font-label-caps text-label-caps mb-6 text-primary font-bold">Support</h4>
+                <ul class="space-y-4 font-body-md text-body-md text-on-surface-variant">
+                    <li><a class="hover:text-primary transition-colors" href="#">Customer Care</a></li>
+                    <li><a class="hover:text-primary transition-colors" href="#">Shipping &amp; Delivery</a></li>
+                    <li><a class="hover:text-primary transition-colors" href="#">Returns &amp; Exchanges</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-label-caps text-label-caps mb-6 text-primary font-bold">Connect</h4>
+                <ul class="space-y-4 font-body-md text-body-md text-on-surface-variant">
+                    <li><a class="hover:text-primary transition-colors" href="#" target="_blank">Facebook</a></li>
+                    <li><a class="hover:text-primary transition-colors" href="#" target="_blank">Telegram</a></li>
+                    <li><a class="hover:text-primary transition-colors" href="#" target="_blank">X</a></li>
+                    <li><a class="hover:text-primary transition-colors"
+                            href="https://www.linkedin.com/in/shahed-hasan-tanvir-a1750a26b/"
+                            target="_blank">LinkedIn</a></li>
+                </ul>
             </div>
         </div>
-    </section>
-
-    <!-- Product Showcase Section -->
-    <section id="showcase" class="max-w-5xl mx-auto py-10 md:py-16 px-margin-mobile md:px-margin-desktop">
-        <div class="flex flex-col gap-6 md:gap-8">
-            <!-- Card 1: Table Mat -->
-            <article class="w-full bg-surface/85 backdrop-blur-md border border-outline-variant/40 rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300 flex flex-col md:flex-row" id="block-table_mat">
-                <div class="relative w-full md:w-1/2 aspect-[4/3] md:aspect-auto md:min-h-[300px] bg-[#f4f6fa] overflow-hidden flex-shrink-0">
-                    <iframe class="w-full h-full border-0 block" src="studio3d/index.html?product=placemat&amp;solo=1" title="প্রিমিয়াম জুট টেবিল ম্যাট 3D" loading="lazy"></iframe>
-                </div>
-                <div class="w-full md:w-1/2 p-6 md:p-8 flex flex-col justify-between gap-4">
-                    <div>
-                        <span class="font-label-caps text-[10px] tracking-widest text-secondary uppercase">DINING ACCESSORIES</span>
-                        <h2 class="font-display-lg text-2xl italic leading-snug text-primary hover:opacity-80 mt-1.5"><a href="Home nest organization product/product.html?id=table_mat">প্রিমিয়াম জুট টেবিল ম্যাট</a></h2>
-                        <p class="font-body-md text-sm text-on-surface-variant mt-2.5 leading-relaxed">অর্গানিক জুট এবং উচ্চ মানের সুতা দিয়ে তৈরি আকর্ষণীয় টেবিল ম্যাট যা ডাইনিং স্পেসে আনবে প্রাকৃতিক সৌন্দর্য।</p>
-                    </div>
-                    <div class="space-y-3 pt-3 border-t border-outline-variant/20">
-                        <div class="font-headline-sm text-xl font-semibold text-primary">৳৩৫০</div>
-                        <div class="flex gap-3">
-                            <button onclick="buyNow('table_mat')" class="flex-1 px-5 py-2.5 bg-primary text-on-primary rounded-full font-label-caps text-[11px] tracking-wider hover:bg-secondary transition-all duration-300 active:scale-95 text-center">Buy Now</button>
-                            <button onclick="addToCart('table_mat')" class="flex-1 px-5 py-2.5 border border-primary text-primary rounded-full font-label-caps text-[11px] tracking-wider hover:bg-primary hover:text-on-primary transition-all duration-300 active:scale-95 text-center">Add to Cart</button>
-                        </div>
-                    </div>
-                </div>
-            </article>
-
-            <!-- Card 2: Candle Stand -->
-            <article class="w-full bg-surface/85 backdrop-blur-md border border-outline-variant/40 rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300 flex flex-col md:flex-row" id="block-candle_stand">
-                <div class="relative w-full md:w-1/2 aspect-[4/3] md:aspect-auto md:min-h-[300px] bg-[#f4f6fa] overflow-hidden flex-shrink-0">
-                    <iframe class="w-full h-full border-0 block" src="studio3d/index.html?product=candle-holder&amp;solo=1" title="ক্রিস্টাল মোমবাতি স্ট্যান্ড 3D" loading="lazy"></iframe>
-                </div>
-                <div class="w-full md:w-1/2 p-6 md:p-8 flex flex-col justify-between gap-4">
-                    <div>
-                        <span class="font-label-caps text-[10px] tracking-widest text-secondary uppercase">HOME DECOR</span>
-                        <h2 class="font-display-lg text-2xl italic leading-snug text-primary hover:opacity-80 mt-1.5"><a href="Home nest organization product/product.html?id=candle_stand">ক্রিস্টাল মোমবাতি স্ট্যান্ড</a></h2>
-                        <p class="font-body-md text-sm text-on-surface-variant mt-2.5 leading-relaxed">আলোর চমৎকার প্রতিফলন তৈরি করতে ডিজাইন করা ক্রিস্টাল মোমবাতি স্ট্যান্ড যা লিভিং রুমে আনবে অভিজাত আবহ।</p>
-                    </div>
-                    <div class="space-y-3 pt-3 border-t border-outline-variant/20">
-                        <div class="font-headline-sm text-xl font-semibold text-primary">৳১,২০০</div>
-                        <div class="flex gap-3">
-                            <button onclick="buyNow('candle_stand')" class="flex-1 px-5 py-2.5 bg-primary text-on-primary rounded-full font-label-caps text-[11px] tracking-wider hover:bg-secondary transition-all duration-300 active:scale-95 text-center">Buy Now</button>
-                            <button onclick="addToCart('candle_stand')" class="flex-1 px-5 py-2.5 border border-primary text-primary rounded-full font-label-caps text-[11px] tracking-wider hover:bg-primary hover:text-on-primary transition-all duration-300 active:scale-95 text-center">Add to Cart</button>
-                        </div>
-                    </div>
-                </div>
-            </article>
-
-            <!-- Card 3: Tissue Box -->
-            <article class="w-full bg-surface/85 backdrop-blur-md border border-outline-variant/40 rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300 flex flex-col md:flex-row" id="block-tissue_box">
-                <div class="relative w-full md:w-1/2 aspect-[4/3] md:aspect-auto md:min-h-[300px] bg-[#f4f6fa] overflow-hidden flex-shrink-0">
-                    <iframe class="w-full h-full border-0 block" src="studio3d/index.html?product=tissue-box&amp;solo=1" title="লাক্সারি টিস্যু বক্স 3D" loading="lazy"></iframe>
-                </div>
-                <div class="w-full md:w-1/2 p-6 md:p-8 flex flex-col justify-between gap-4">
-                    <div>
-                        <span class="font-label-caps text-[10px] tracking-widest text-secondary uppercase">LIVING ROOM ORGANIZER</span>
-                        <h2 class="font-display-lg text-2xl italic leading-snug text-primary hover:opacity-80 mt-1.5"><a href="Home nest organization product/product.html?id=tissue_box">লাক্সারি টিস্যু বক্স</a></h2>
-                        <p class="font-body-md text-sm text-on-surface-variant mt-2.5 leading-relaxed">মসৃণ ও আধুনিক ডিজাইনের লাক্সারি টিস্যু বক্স যা দৈনন্দিন ব্যবহারের পাশাপাশি ঘরের সৌন্দর্য বাড়িয়ে তোলে।</p>
-                    </div>
-                    <div class="space-y-3 pt-3 border-t border-outline-variant/20">
-                        <div class="font-headline-sm text-xl font-semibold text-primary">৳৭৫০</div>
-                        <div class="flex gap-3">
-                            <button onclick="buyNow('tissue_box')" class="flex-1 px-5 py-2.5 bg-primary text-on-primary rounded-full font-label-caps text-[11px] tracking-wider hover:bg-secondary transition-all duration-300 active:scale-95 text-center">Buy Now</button>
-                            <button onclick="addToCart('tissue_box')" class="flex-1 px-5 py-2.5 border border-primary text-primary rounded-full font-label-caps text-[11px] tracking-wider hover:bg-primary hover:text-on-primary transition-all duration-300 active:scale-95 text-center">Add to Cart</button>
-                        </div>
-                    </div>
-                </div>
-            </article>
-
-            <!-- Card 4: Cosmetic Box -->
-            <article class="w-full bg-surface/85 backdrop-blur-md border border-outline-variant/40 rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300 flex flex-col md:flex-row" id="block-cosmetic_box">
-                <div class="relative w-full md:w-1/2 aspect-[4/3] md:aspect-auto md:min-h-[300px] bg-[#f4f6fa] overflow-hidden flex-shrink-0">
-                    <iframe class="w-full h-full border-0 block" src="studio3d/index.html?product=storage-tray&amp;solo=1" title="কসমেটিকস স্টোরেজ বক্স 3D" loading="lazy"></iframe>
-                </div>
-                <div class="w-full md:w-1/2 p-6 md:p-8 flex flex-col justify-between gap-4">
-                    <div>
-                        <span class="font-label-caps text-[10px] tracking-widest text-secondary uppercase">PERSONAL CARE STORAGE</span>
-                        <h2 class="font-display-lg text-2xl italic leading-snug text-primary hover:opacity-80 mt-1.5"><a href="Home nest organization product/product.html?id=cosmetic_box">কসমেটিকস স্টোরেজ বক্স</a></h2>
-                        <p class="font-body-md text-sm text-on-surface-variant mt-2.5 leading-relaxed">সব কসমেটিকস সুন্দরভাবে গুছিয়ে রাখার চমৎকার সমাধান, প্রিমিয়াম ক্রিস্টাল-ক্লিয়ার ও নান্দনিক ফিনিশিং।</p>
-                    </div>
-                    <div class="space-y-3 pt-3 border-t border-outline-variant/20">
-                        <div class="font-headline-sm text-xl font-semibold text-primary">৳১,১৫০</div>
-                        <div class="flex gap-3">
-                            <button onclick="buyNow('cosmetic_box')" class="flex-1 px-5 py-2.5 bg-primary text-on-primary rounded-full font-label-caps text-[11px] tracking-wider hover:bg-secondary transition-all duration-300 active:scale-95 text-center">Buy Now</button>
-                            <button onclick="addToCart('cosmetic_box')" class="flex-1 px-5 py-2.5 border border-primary text-primary rounded-full font-label-caps text-[11px] tracking-wider hover:bg-primary hover:text-on-primary transition-all duration-300 active:scale-95 text-center">Add to Cart</button>
-                        </div>
-                    </div>
-                </div>
-            </article>
-
-            <!-- Card 5: Hanging Tub -->
-            <article class="w-full bg-surface/85 backdrop-blur-md border border-outline-variant/40 rounded-2xl overflow-hidden shadow-md hover:shadow-xl transition-shadow duration-300 flex flex-col md:flex-row" id="block-hanging_tub">
-                <div class="relative w-full md:w-1/2 aspect-[4/3] md:aspect-auto md:min-h-[300px] bg-[#f4f6fa] overflow-hidden flex-shrink-0">
-                    <iframe class="w-full h-full border-0 block" src="studio3d/index.html?product=wall-vase&amp;solo=1" title="ওয়াল হ্যাঙ্গিং ফ্লাওয়ার টব 3D" loading="lazy"></iframe>
-                </div>
-                <div class="w-full md:w-1/2 p-6 md:p-8 flex flex-col justify-between gap-4">
-                    <div>
-                        <span class="font-label-caps text-[10px] tracking-widest text-secondary uppercase">WALL DECOR &amp; PLANTS</span>
-                        <h2 class="font-display-lg text-2xl italic leading-snug text-primary hover:opacity-80 mt-1.5"><a href="Home nest organization product/product.html?id=hanging_tub">ওয়াল হ্যাঙ্গিং ফ্লাওয়ার টব</a></h2>
-                        <p class="font-body-md text-sm text-on-surface-variant mt-2.5 leading-relaxed">অল্প জায়গায় দেয়ালে টাঙানোর উপযোগী ফ্লাওয়ার টব যা আপনার ঘরকে সতেজ ও শৈল্পিক ডিজাইনে সাজিয়ে তুলবে।</p>
-                    </div>
-                    <div class="space-y-3 pt-3 border-t border-outline-variant/20">
-                        <div class="font-headline-sm text-xl font-semibold text-primary">৳২৮০</div>
-                        <div class="flex gap-3">
-                            <button onclick="buyNow('hanging_tub')" class="flex-1 px-5 py-2.5 bg-primary text-on-primary rounded-full font-label-caps text-[11px] tracking-wider hover:bg-secondary transition-all duration-300 active:scale-95 text-center">Buy Now</button>
-                            <button onclick="addToCart('hanging_tub')" class="flex-1 px-5 py-2.5 border border-primary text-primary rounded-full font-label-caps text-[11px] tracking-wider hover:bg-primary hover:text-on-primary transition-all duration-300 active:scale-95 text-center">Add to Cart</button>
-                        </div>
-                    </div>
-                </div>
-            </article>
-        </div>
-    </section>
-
-    <!-- Newsletter / Minimal Banner -->
-    <section id="newsletter" class="bg-surface-container py-24 text-center">
-        <div class="max-w-2xl mx-auto px-margin-mobile">
-            <h2 class="font-headline-md text-headline-md mb-6">Join the inner circle</h2>
-            <p class="font-body-md text-body-md mb-10 text-on-surface-variant">Receive exclusive access to seasonal launches, architectural curation and interior stories.</p>
-            <form onsubmit="handleSubscribe(event)" class="flex flex-col sm:flex-row gap-4 justify-center items-center">
-                <input class="bg-transparent border-b border-primary text-primary font-label-caps text-label-caps py-2 w-full sm:w-80 focus:ring-0 focus:outline-none transition-all placeholder:text-on-surface-variant/50" placeholder="EMAIL ADDRESS" type="email" required>
-                <button class="font-label-caps text-label-caps text-primary border-b-2 border-primary hover:text-on-surface-variant hover:border-on-surface-variant transition-all pb-1 active:scale-95" type="submit">SUBSCRIBE</button>
-            </form>
-        </div>
-    </section>
-</main>
-
-<!-- Footer -->
-<footer class="bg-surface w-full py-20 border-t border-outline-variant">
-    <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
-        <div class="col-span-1 mb-8 md:mb-0">
-            <div class="text-headline-sm font-headline-sm text-primary mb-4">
-                <div class="hn-3d-logo h-24 w-24" data-logo-base="logo3d/hn" aria-label="Home Nest Organization"></div>
+        <div
+            class="mt-16 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto border-t border-outline-variant/30 pt-8 flex flex-col md:flex-row justify-between items-center text-on-surface-variant font-label-caps text-[10px]">
+            <div>© 2026 HOME NEST ORGANIZATION. ALL RIGHTS RESERVED.</div>
+            <div class="flex gap-8 mt-4 md:mt-0">
+                <span class="cursor-pointer hover:text-primary">SUSTAINABILITY</span>
+                <span class="cursor-pointer hover:text-primary">TERMS OF USE</span>
+                <span class="cursor-pointer hover:text-primary">PRIVACY POLICY</span>
             </div>
-            <p class="font-body-md text-body-md text-on-surface-variant pr-8 mt-4">
-                Redefining home organization and curation. A sanctuary of exceptional design objects and neat configurations.
-            </p>
         </div>
-        <div class="mb-8 md:mb-0">
-            <h4 class="font-label-caps text-label-caps mb-6 text-primary font-bold">Discover</h4>
-            <ul class="space-y-4 font-body-md text-body-md text-on-surface-variant">
-                <li><a class="hover:text-primary transition-colors font-semibold" href="https://shahed-tnvr769.vercel.app/" target="_blank">Owner Website</a></li>
-            </ul>
-        </div>
-        <div class="mb-8 md:mb-0">
-            <h4 class="font-label-caps text-label-caps mb-6 text-primary font-bold">Support</h4>
-            <ul class="space-y-4 font-body-md text-body-md text-on-surface-variant">
-                <li><a class="hover:text-primary transition-colors" href="#">Customer Care</a></li>
-                <li><a class="hover:text-primary transition-colors" href="#">Shipping &amp; Delivery</a></li>
-                <li><a class="hover:text-primary transition-colors" href="#">Returns &amp; Exchanges</a></li>
-            </ul>
-        </div>
-        <div>
-            <h4 class="font-label-caps text-label-caps mb-6 text-primary font-bold">Connect</h4>
-            <ul class="space-y-4 font-body-md text-body-md text-on-surface-variant">
-                <li><a class="hover:text-primary transition-colors" href="#" target="_blank">Facebook</a></li>
-                <li><a class="hover:text-primary transition-colors" href="#" target="_blank">Telegram</a></li>
-                <li><a class="hover:text-primary transition-colors" href="#" target="_blank">X</a></li>
-                <li><a class="hover:text-primary transition-colors" href="https://www.linkedin.com/in/shahed-hasan-tanvir-a1750a26b/" target="_blank">LinkedIn</a></li>
-            </ul>
-        </div>
+    </footer>
+
+    <!-- Floating Toast Notification -->
+    <div id="toast"
+        class="toast-notification fixed bottom-8 right-8 bg-primary text-on-primary px-6 py-4 rounded-full font-label-caps text-[12px] tracking-widest shadow-2xl z-50 flex items-center gap-3">
+        <span class="material-symbols-outlined text-[18px]">check_circle</span>
+        <span id="toast-message">ITEM ADDED TO CART</span>
     </div>
-    <div class="mt-16 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto border-t border-outline-variant/30 pt-8 flex flex-col md:flex-row justify-between items-center text-on-surface-variant font-label-caps text-[10px]">
-        <div>© 2026 HOME NEST ORGANIZATION. ALL RIGHTS RESERVED.</div>
-        <div class="flex gap-8 mt-4 md:mt-0">
-            <span class="cursor-pointer hover:text-primary">SUSTAINABILITY</span>
-            <span class="cursor-pointer hover:text-primary">TERMS OF USE</span>
-            <span class="cursor-pointer hover:text-primary">PRIVACY POLICY</span>
-        </div>
-    </div>
-</footer>
 
-<!-- Floating Toast Notification -->
-<div id="toast" class="toast-notification fixed bottom-8 right-8 bg-primary text-on-primary px-6 py-4 rounded-full font-label-caps text-[12px] tracking-widest shadow-2xl z-50 flex items-center gap-3">
-    <span class="material-symbols-outlined text-[18px]">check_circle</span>
-    <span id="toast-message">ITEM ADDED TO CART</span>
-</div>
+    <script>
+        // Shared Product Catalog
+        const PRODUCTS = {
+            table_mat: {
+                id: "table_mat",
+                name: "প্রিমিয়াম জুট টেবিল ম্যাট",
+                price: 350,
+                originalPrice: 450,
+                category: "DINING ACCESSORIES",
+                image: "all picture/1.টেবিল ম্যাট/Screenshot 2026-05-26 102641.png",
+                images: [
+                    "all picture/1.টেবিল ম্যাট/Screenshot 2026-05-26 102641.png",
+                    "all picture/1.টেবিল ম্যাট/Screenshot 2026-05-26 102733.png",
+                    "all picture/1.টেবিল ম্যাট/Screenshot 2026-05-26 102805.png"
+                ],
+                color: "NATURAL JUTE",
+                size: "STANDARD"
+            },
+            candle_stand: {
+                id: "candle_stand",
+                name: "ক্রিস্টাল মোমবাতি স্ট্যান্ড",
+                price: 1200,
+                originalPrice: 1600,
+                category: "HOME DECOR",
+                image: "all picture/2. ক্রিস্টাল মোমবাতি স্ট্যান্ড/Screenshot 2026-05-26 113036.png",
+                images: [
+                    "all picture/2. ক্রিস্টাল মোমবাতি স্ট্যান্ড/Screenshot 2026-05-26 113036.png",
+                    "all picture/2. ক্রিস্টাল মোমবাতি স্ট্যান্ড/Screenshot 2026-05-26 113054.png",
+                    "all picture/2. ক্রিস্টাল মোমবাতি স্ট্যান্ড/Screenshot 2026-05-26 113107.png"
+                ],
+                color: "CRYSTAL GLASS",
+                size: "ONE SIZE"
+            },
+            tissue_box: {
+                id: "tissue_box",
+                name: "লাক্সারি টিস্যু বক্স",
+                price: 750,
+                originalPrice: 1000,
+                category: "LIVING ROOM ORGANIZER",
+                image: "all picture/3. টিস্যু বক্স/Screenshot 2026-05-26 101959.png",
+                images: [
+                    "all picture/3. টিস্যু বক্স/Screenshot 2026-05-26 101959.png",
+                    "all picture/3. টিস্যু বক্স/Screenshot 2026-05-26 102034.png",
+                    "all picture/3. টিস্যু বক্স/Screenshot 2026-05-26 102059.png"
+                ],
+                color: "CLASSIC BLACK",
+                size: "STANDARD"
+            },
+            cosmetic_box: {
+                id: "cosmetic_box",
+                name: "কসমেটিকস স্টোরেজ বক্স",
+                price: 1150,
+                originalPrice: 1500,
+                category: "PERSONAL CARE STORAGE",
+                image: "all picture/4. কসমেটিকস স্টোরেজ বক্স/Screenshot 2026-05-26 103553.png",
+                images: [
+                    "all picture/4. কসমেটিকস স্টোরেজ বক্স/Screenshot 2026-05-26 103553.png",
+                    "all picture/4. কসমেটিকস স্টোরেজ বক্স/Screenshot 2026-05-26 103616.png",
+                    "all picture/4. কসমেটিকস স্টোরেজ বক্স/Screenshot 2026-05-26 103705.png"
+                ],
+                color: "TRANSPARENT",
+                size: "LARGE"
+            },
+            hanging_tub: {
+                id: "hanging_tub",
+                name: "ওয়াল হ্যাঙ্গিং ফ্লাওয়ার টব",
+                price: 280,
+                originalPrice: 380,
+                category: "WALL DECOR & PLANTS",
+                image: "all picture/5. ওয়াল হ্যাঙ্গিং টব/Screenshot 2026-05-26 103152.png",
+                images: [
+                    "all picture/5. ওয়াল হ্যাঙ্গিং টব/Screenshot 2026-05-26 103152.png",
+                    "all picture/5. ওয়াল হ্যাঙ্গিং টব/Screenshot 2026-05-26 103216.png",
+                    "all picture/5. ওয়াল হ্যাঙ্গিং টব/Screenshot 2026-05-26 103240.png"
+                ],
+                color: "CERAMIC WHITE",
+                size: "ONE SIZE"
+            }
+        };
 
-<script>
-    // Shared Product Catalog
-    const PRODUCTS = {
-        table_mat: {
-            id: "table_mat",
-            name: "প্রিমিয়াম জুট টেবিল ম্যাট",
-            price: 350,
-            originalPrice: 450,
-            category: "DINING ACCESSORIES",
-            image: "all picture/1.টেবিল ম্যাট/Screenshot 2026-05-26 102641.png",
-            images: [
-                "all picture/1.টেবিল ম্যাট/Screenshot 2026-05-26 102641.png",
-                "all picture/1.টেবিল ম্যাট/Screenshot 2026-05-26 102733.png",
-                "all picture/1.টেবিল ম্যাট/Screenshot 2026-05-26 102805.png"
-            ],
-            color: "NATURAL JUTE",
-            size: "STANDARD"
-        },
-        candle_stand: {
-            id: "candle_stand",
-            name: "ক্রিস্টাল মোমবাতি স্ট্যান্ড",
-            price: 1200,
-            originalPrice: 1600,
-            category: "HOME DECOR",
-            image: "all picture/2. ক্রিস্টাল মোমবাতি স্ট্যান্ড/Screenshot 2026-05-26 113036.png",
-            images: [
-                "all picture/2. ক্রিস্টাল মোমবাতি স্ট্যান্ড/Screenshot 2026-05-26 113036.png",
-                "all picture/2. ক্রিস্টাল মোমবাতি স্ট্যান্ড/Screenshot 2026-05-26 113054.png",
-                "all picture/2. ক্রিস্টাল মোমবাতি স্ট্যান্ড/Screenshot 2026-05-26 113107.png"
-            ],
-            color: "CRYSTAL GLASS",
-            size: "ONE SIZE"
-        },
-        tissue_box: {
-            id: "tissue_box",
-            name: "লাক্সারি টিস্যু বক্স",
-            price: 750,
-            originalPrice: 1000,
-            category: "LIVING ROOM ORGANIZER",
-            image: "all picture/3. টিস্যু বক্স/Screenshot 2026-05-26 101959.png",
-            images: [
-                "all picture/3. টিস্যু বক্স/Screenshot 2026-05-26 101959.png",
-                "all picture/3. টিস্যু বক্স/Screenshot 2026-05-26 102034.png",
-                "all picture/3. টিস্যু বক্স/Screenshot 2026-05-26 102059.png"
-            ],
-            color: "CLASSIC BLACK",
-            size: "STANDARD"
-        },
-        cosmetic_box: {
-            id: "cosmetic_box",
-            name: "কসমেটিকস স্টোরেজ বক্স",
-            price: 1150,
-            originalPrice: 1500,
-            category: "PERSONAL CARE STORAGE",
-            image: "all picture/4. কসমেটিকস স্টোরেজ বক্স/Screenshot 2026-05-26 103553.png",
-            images: [
-                "all picture/4. কসমেটিকস স্টোরেজ বক্স/Screenshot 2026-05-26 103553.png",
-                "all picture/4. কসমেটিকস স্টোরেজ বক্স/Screenshot 2026-05-26 103616.png",
-                "all picture/4. কসমেটিকস স্টোরেজ বক্স/Screenshot 2026-05-26 103705.png"
-            ],
-            color: "TRANSPARENT",
-            size: "LARGE"
-        },
-        hanging_tub: {
-            id: "hanging_tub",
-            name: "ওয়াল হ্যাঙ্গিং ফ্লাওয়ার টব",
-            price: 280,
-            originalPrice: 380,
-            category: "WALL DECOR & PLANTS",
-            image: "all picture/5. ওয়াল হ্যাঙ্গিং টব/Screenshot 2026-05-26 103152.png",
-            images: [
-                "all picture/5. ওয়াল হ্যাঙ্গিং টব/Screenshot 2026-05-26 103152.png",
-                "all picture/5. ওয়াল হ্যাঙ্গিং টব/Screenshot 2026-05-26 103216.png",
-                "all picture/5. ওয়াল হ্যাঙ্গিং টব/Screenshot 2026-05-26 103240.png"
-            ],
-            color: "CERAMIC WHITE",
-            size: "ONE SIZE"
+        // Cart Helper Logic
+        function getCart() {
+            return JSON.parse(localStorage.getItem('hn_cart') || '[]');
         }
-    };
 
-    // Cart Helper Logic
-    function getCart() {
-        return JSON.parse(localStorage.getItem('hn_cart') || '[]');
-    }
-
-    function saveCart(cart) {
-        localStorage.setItem('hn_cart', JSON.stringify(cart));
-        updateCartCount();
-    }
-
-    function updateCartCount() {
-        const cart = getCart();
-        const count = cart.reduce((sum, item) => sum + item.quantity, 0);
-        document.getElementById('cart-count').innerText = count;
-    }
-
-    function addToCart(productId, options = {}) {
-        const product = PRODUCTS[productId];
-        if (!product) return;
-
-        let cart = getCart();
-        const selectedColor = options.color || product.color;
-        const selectedSize = options.size || product.size;
-
-        const existingIndex = cart.findIndex(item => 
-            item.id === productId && 
-            item.color === selectedColor && 
-            item.size === selectedSize
-        );
-
-        if (existingIndex > -1) {
-            cart[existingIndex].quantity += 1;
-        } else {
-            cart.push({
-                id: productId,
-                name: product.name,
-                price: product.price,
-                originalPrice: product.originalPrice,
-                category: product.category,
-                image: product.image,
-                color: selectedColor,
-                size: selectedSize,
-                quantity: 1
-            });
+        function saveCart(cart) {
+            localStorage.setItem('hn_cart', JSON.stringify(cart));
+            updateCartCount();
         }
-        saveCart(cart);
-        showToast(`ADDED ${product.name.toUpperCase()} TO CART`);
-    }
 
-    function buyNow(productId, options = {}) {
-        addToCart(productId, options);
-        // Delay redirect slightly for premium feeling and toast visibility
-        setTimeout(() => {
-            window.location.href = "Home nest organization BUY/code.html";
-        }, 600);
-    }
-
-    function showToast(message) {
-        const toast = document.getElementById('toast');
-        document.getElementById('toast-message').innerText = message;
-        toast.classList.add('show');
-        setTimeout(() => {
-            toast.classList.remove('show');
-        }, 2500);
-    }
-
-    function handleSubscribe(e) {
-        e.preventDefault();
-        showToast("THANK YOU FOR SUBSCRIBING");
-        e.target.reset();
-    }
-
-    // Floating Nav Hide on Scroll
-    let lastScroll = 0;
-    const nav = document.querySelector('nav');
-    window.addEventListener('scroll', () => {
-        const currentScroll = window.pageYOffset;
-        if (currentScroll > lastScroll && currentScroll > 120) {
-            nav.style.transform = 'translateY(-100%)';
-        } else {
-            nav.style.transform = 'translateY(0)';
+        function updateCartCount() {
+            const cart = getCart();
+            const count = cart.reduce((sum, item) => sum + item.quantity, 0);
+            document.getElementById('cart-count').innerText = count;
         }
-        lastScroll = currentScroll;
-    });
 
-    // Showcase images 5-second crossfade slideshow with left/right arrows (zero layout shift)
-    function initShowcaseSlideshow() {
-        const sliders = document.querySelectorAll('.showcase-slider');
-        sliders.forEach(slider => {
-            const productId = slider.dataset.id;
+        function addToCart(productId, options = {}) {
             const product = PRODUCTS[productId];
-            if (!product || !product.images || product.images.length === 0) return;
+            if (!product) return;
 
-            const slidesWrap = slider.querySelector('.showcase-slides');
-            const dotsWrap = slider.querySelector('.slider-dots');
-            const prevBtn = slider.querySelector('.slider-prev');
-            const nextBtn = slider.querySelector('.slider-next');
-            const frame3d = slider.querySelector('.solo-3d-frame');
-            const toggleBtn = slider.querySelector('.view-mode-toggle');
-            const images = product.images;
+            let cart = getCart();
+            const selectedColor = options.color || product.color;
+            const selectedSize = options.size || product.size;
 
-            if (frame3d && toggleBtn) {
-                if (prevBtn) prevBtn.style.display = 'none';
-                if (nextBtn) nextBtn.style.display = 'none';
-                if (dotsWrap) dotsWrap.style.display = 'none';
+            const existingIndex = cart.findIndex(item =>
+                item.id === productId &&
+                item.color === selectedColor &&
+                item.size === selectedSize
+            );
 
-                toggleBtn.addEventListener('click', (e) => {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    const is3d = toggleBtn.dataset.mode === '3d';
-                    if (is3d) {
-                        toggleBtn.dataset.mode = 'photos';
-                        toggleBtn.textContent = '3D View';
-                        frame3d.style.display = 'none';
-                        if (images.length > 1) {
-                            if (prevBtn) prevBtn.style.display = '';
-                            if (nextBtn) nextBtn.style.display = '';
-                            if (dotsWrap) dotsWrap.style.display = '';
-                        }
-                    } else {
-                        toggleBtn.dataset.mode = '3d';
-                        toggleBtn.textContent = 'Photos';
-                        frame3d.style.display = 'block';
-                        if (prevBtn) prevBtn.style.display = 'none';
-                        if (nextBtn) nextBtn.style.display = 'none';
-                        if (dotsWrap) dotsWrap.style.display = 'none';
-                    }
+            if (existingIndex > -1) {
+                cart[existingIndex].quantity += 1;
+            } else {
+                cart.push({
+                    id: productId,
+                    name: product.name,
+                    price: product.price,
+                    originalPrice: product.originalPrice,
+                    category: product.category,
+                    image: product.image,
+                    color: selectedColor,
+                    size: selectedSize,
+                    quantity: 1
                 });
             }
+            saveCart(cart);
+            showToast(`ADDED ${product.name.toUpperCase()} TO CART`);
+        }
 
-            // Preload & build stacked absolute slides so image transitions never shift layout
-            slidesWrap.innerHTML = '';
-            const slideEls = images.map((src, idx) => {
-                const pre = new Image();
-                pre.src = src;
+        function buyNow(productId, options = {}) {
+            addToCart(productId, options);
+            // Delay redirect slightly for premium feeling and toast visibility
+            setTimeout(() => {
+                window.location.href = "Home nest organization BUY/code.html";
+            }, 600);
+        }
 
-                const img = document.createElement('img');
-                img.src = src;
-                img.alt = product.name;
-                img.decoding = 'async';
-                img.className = 'showcase-slide absolute inset-0 w-full h-full object-cover transition-opacity duration-500 ease-in-out ' +
-                    (idx === 0 ? 'opacity-100 z-[1]' : 'opacity-0 z-0');
-                slidesWrap.appendChild(img);
-                return img;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').innerText = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2500);
+        }
+
+        function handleSubscribe(e) {
+            e.preventDefault();
+            showToast("THANK YOU FOR SUBSCRIBING");
+            e.target.reset();
+        }
+
+        // Floating Nav Hide on Scroll (passive for smooth scrolling)
+        let lastScroll = 0;
+        const nav = document.querySelector('nav');
+        window.addEventListener('scroll', () => {
+            const currentScroll = window.pageYOffset;
+            if (currentScroll > lastScroll && currentScroll > 120) {
+                nav.style.transform = 'translateY(-100%)';
+            } else {
+                nav.style.transform = 'translateY(0)';
+            }
+            lastScroll = currentScroll;
+        }, { passive: true });
+
+        // Initialize
+        updateCartCount();
+
+        // Mobile Hamburger Menu
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const hamburgerBars = document.querySelectorAll('.hamburger-bar');
+        let menuOpen = false;
+
+        function openMobileMenu() {
+            menuOpen = true;
+            mobileMenu.style.opacity = '1';
+            mobileMenu.style.pointerEvents = 'auto';
+            // Animate bars to X
+            hamburgerBars[0].style.transform = 'translateY(7px) rotate(45deg)';
+            hamburgerBars[1].style.opacity = '0';
+            hamburgerBars[2].style.transform = 'translateY(-7px) rotate(-45deg)';
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeMobileMenu() {
+            menuOpen = false;
+            mobileMenu.style.opacity = '0';
+            mobileMenu.style.pointerEvents = 'none';
+            // Reset bars
+            hamburgerBars[0].style.transform = '';
+            hamburgerBars[1].style.opacity = '1';
+            hamburgerBars[2].style.transform = '';
+            document.body.style.overflow = '';
+        }
+
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', () => {
+                if (menuOpen) { closeMobileMenu(); } else { openMobileMenu(); }
             });
-
-            // Build dot indicators
-            let dotEls = [];
-            if (dotsWrap && images.length > 1) {
-                dotsWrap.innerHTML = '';
-                dotEls = images.map((_, idx) => {
-                    const dot = document.createElement('button');
-                    dot.type = 'button';
-                    dot.setAttribute('aria-label', `Image ${idx + 1}`);
-                    dot.className = 'h-1.5 rounded-full transition-all duration-300 cursor-pointer ' +
-                        (idx === 0 ? 'w-4 bg-primary' : 'w-1.5 bg-surface/80 hover:bg-primary/60');
-                    dot.addEventListener('click', (e) => {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        goTo(idx);
-                        resetTimer();
-                    });
-                    dotsWrap.appendChild(dot);
-                    return dot;
-                });
-            }
-
-            if (images.length <= 1) {
-                if (prevBtn) prevBtn.style.display = 'none';
-                if (nextBtn) nextBtn.style.display = 'none';
-                return;
-            }
-
-            let current = 0;
-            let timerId = null;
-
-            function goTo(nextIdx) {
-                const target = (nextIdx + images.length) % images.length;
-                if (target === current) return;
-
-                slideEls[current].classList.remove('opacity-100', 'z-[1]');
-                slideEls[current].classList.add('opacity-0', 'z-0');
-
-                slideEls[target].classList.remove('opacity-0', 'z-0');
-                slideEls[target].classList.add('opacity-100', 'z-[1]');
-
-                if (dotEls.length) {
-                    dotEls[current].className = 'h-1.5 w-1.5 rounded-full transition-all duration-300 cursor-pointer bg-surface/80 hover:bg-primary/60';
-                    dotEls[target].className = 'h-1.5 w-4 rounded-full transition-all duration-300 cursor-pointer bg-primary';
-                }
-                current = target;
-            }
-
-            function resetTimer() {
-                if (timerId) clearInterval(timerId);
-                timerId = setInterval(() => {
-                    goTo(current + 1);
-                }, 5000);
-            }
-
-            if (prevBtn) {
-                prevBtn.addEventListener('click', (e) => {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    goTo(current - 1);
-                    resetTimer();
-                });
-            }
-
-            if (nextBtn) {
-                nextBtn.addEventListener('click', (e) => {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    goTo(current + 1);
-                    resetTimer();
-                });
-            }
-
-            resetTimer();
-        });
-    }
-
-    // Initialize
-    updateCartCount();
-    initShowcaseSlideshow();
-
-    // Mobile Hamburger Menu
-    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
-    const mobileMenu = document.getElementById('mobile-menu');
-    const hamburgerBars = document.querySelectorAll('.hamburger-bar');
-    let menuOpen = false;
-
-    function openMobileMenu() {
-        menuOpen = true;
-        mobileMenu.style.opacity = '1';
-        mobileMenu.style.pointerEvents = 'auto';
-        // Animate bars to X
-        hamburgerBars[0].style.transform = 'translateY(7px) rotate(45deg)';
-        hamburgerBars[1].style.opacity = '0';
-        hamburgerBars[2].style.transform = 'translateY(-7px) rotate(-45deg)';
-        document.body.style.overflow = 'hidden';
-    }
-
-    function closeMobileMenu() {
-        menuOpen = false;
-        mobileMenu.style.opacity = '0';
-        mobileMenu.style.pointerEvents = 'none';
-        // Reset bars
-        hamburgerBars[0].style.transform = '';
-        hamburgerBars[1].style.opacity = '1';
-        hamburgerBars[2].style.transform = '';
-        document.body.style.overflow = '';
-    }
-
-    if (mobileMenuBtn) {
-        mobileMenuBtn.addEventListener('click', () => {
-            if (menuOpen) { closeMobileMenu(); } else { openMobileMenu(); }
-        });
-    }
-</script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="logo3d/logo3d.js"></script>
+        }
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="logo3d/logo3d.js"></script>
 </body>
+
 </html>
